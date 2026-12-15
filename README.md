@@ -1,5 +1,6 @@
 # Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25243998.svg)](https://doi.org/10.5281/zenodo.25243998)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Verified%20with-Lean%204.37.0-brightgreen.svg)](results/)
 [![Solver: Z3](https://img.shields.io/badge/Solver-Parallel%20Z3%205.5.0-orange.svg)](discovery_56h.py)
@@ -130,7 +131,8 @@ If you use this work, please cite it using [`CITATION.cff`](CITATION.cff) or the
   year         = {2026},
   month        = dec,
   version      = {1.0.0},
+  doi          = {10.5281/zenodo.25243998},
   license      = {MIT},
-  url          = {https://github.com/EthYusuf/toroidal-3d-queens-lean}
+  url          = {https://doi.org/10.5281/zenodo.25243998}
 }
 ```

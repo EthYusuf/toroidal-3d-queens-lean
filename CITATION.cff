@@ -6,6 +6,7 @@ authors:
   - family-names: "Adın"
     given-names: "Muhammed Yusuf"
 date-released: "2026-12-15"
+doi: "10.5281/zenodo.25243998"
 license: MIT
 version: "1.0.0"
 repository-code: "https://github.com/EthYusuf/toroidal-3d-queens-lean"

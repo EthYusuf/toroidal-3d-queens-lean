@@ -1,0 +1,17 @@
+{
+  "N": 7,
+  "k": 1,
+  "status": "SAT",
+  "source": "trivial_origin",
+  "elapsed_seconds": 0.0,
+  "timestamp_utc": "2026-12-14T21:15:28.057544+00:00",
+  "verified_independent": true,
+  "lean_certificate": "results/Verify_N7_k1.lean",
+  "coords": [
+    [
+      0,
+      0,
+      0
+    ]
+  ]
+}

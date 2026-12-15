@@ -1,0 +1,15 @@
+{
+  "N": 3,
+  "alpha": 1,
+  "status": "EXACT_PROVED",
+  "unsat_k": 2,
+  "unsat_elapsed_seconds": 0.0,
+  "timestamp_utc": "2026-12-14T21:08:20.868162+00:00",
+  "coords": [
+    [
+      0,
+      0,
+      0
+    ]
+  ]
+}

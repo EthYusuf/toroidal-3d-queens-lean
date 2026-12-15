@@ -1,0 +1,66 @@
+[2026-12-14 21:08:20 UTC] ========================================================================
+[2026-12-14 21:08:20 UTC] Starting 56-Hour 3D Torus Independent Queens Discovery (Parallel Z3 threads=8)
+[2026-12-14 21:08:20 UTC] ========================================================================
+[2026-12-14 21:08:20 UTC] 
+--- TARGET N=3 (Budget: 0.02 h | Global Remaining: 56.00 h) ---
+[2026-12-14 21:08:20 UTC] [RECORD] N=3 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N3_k1.json & results/Verify_N3_k1.lean
+[2026-12-14 21:08:20 UTC] [WARM-START] N=3: Scanning 1D/2D modular templates + local search (budget=0.5s)...
+[2026-12-14 21:08:20 UTC] [WARM-START] N=3 finished in 0.50s (6250 ILS iterations). Starting record best_k = 1
+[2026-12-14 21:08:20 UTC] [Z3] N=3: Testing k=2 (step timeout=59.5s, remaining N-budget=59.5s)...
+[2026-12-14 21:08:20 UTC] [EXACT] N=3: k=2 is UNSAT (0.00s). PROVED alpha(Q_3^3) = 1!
+[2026-12-14 21:08:20 UTC] 
+--- TARGET N=4 (Budget: 0.03 h | Global Remaining: 56.00 h) ---
+[2026-12-14 21:08:21 UTC] [RECORD] N=4 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N4_k1.json & results/Verify_N4_k1.lean
+[2026-12-14 21:08:21 UTC] [WARM-START] N=4: Scanning 1D/2D modular templates + local search (budget=1.0s)...
+[2026-12-14 21:08:21 UTC] [RECORD] N=4 k=4 VERIFIED (warm_start_mod2d_a0_b2, 0.09s) -> results/record_N4_k4.json & results/Verify_N4_k4.lean
+[2026-12-14 21:08:21 UTC] [WARM-START] N=4 finished in 1.00s (6259 ILS iterations). Starting record best_k = 4
+[2026-12-14 21:08:21 UTC] [Z3] N=4: Testing k=5 (step timeout=119.0s, remaining N-budget=119.0s)...
+[2026-12-14 21:08:22 UTC] [EXACT] N=4: k=5 is UNSAT (0.44s). PROVED alpha(Q_4^3) = 4!
+[2026-12-14 21:08:22 UTC] 
+--- TARGET N=5 (Budget: 0.08 h | Global Remaining: 56.00 h) ---
+[2026-12-14 21:08:22 UTC] [RECORD] N=5 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N5_k1.json & results/Verify_N5_k1.lean
+[2026-12-14 21:08:22 UTC] [WARM-START] N=5: Scanning 1D/2D modular templates + local search (budget=3.0s)...
+[2026-12-14 21:08:22 UTC] [RECORD] N=5 k=5 VERIFIED (warm_start_mod1d_a0_b2, 0.06s) -> results/record_N5_k5.json & results/Verify_N5_k5.lean
+[2026-12-14 21:08:22 UTC] [RECORD] N=5 k=7 VERIFIED (warm_start_mod1d_a1_b2, 0.13s) -> results/record_N5_k7.json & results/Verify_N5_k7.lean
+[2026-12-14 21:08:25 UTC] [WARM-START] N=5 finished in 3.00s (8890 ILS iterations). Starting record best_k = 7
+[2026-12-14 21:08:25 UTC] [Z3] N=5: Testing k=8 (step timeout=297.0s, remaining N-budget=297.0s)...
+[2026-12-14 21:08:25 UTC] [EXACT] N=5: k=8 is UNSAT (0.30s). PROVED alpha(Q_5^3) = 7!
+[2026-12-14 21:08:25 UTC] 
+--- TARGET N=6 (Budget: 0.12 h | Global Remaining: 56.00 h) ---
+[2026-12-14 21:08:26 UTC] [RECORD] N=6 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N6_k1.json & results/Verify_N6_k1.lean
+[2026-12-14 21:08:26 UTC] [WARM-START] N=6: Scanning 1D/2D modular templates + local search (budget=6.0s)...
+[2026-12-14 21:08:26 UTC] [RECORD] N=6 k=8 VERIFIED (warm_start_lifted_prev_N, 0.08s) -> results/record_N6_k8.json & results/Verify_N6_k8.lean
+[2026-12-14 21:08:31 UTC] [WARM-START] N=6 finished in 6.00s (5848 ILS iterations). Starting record best_k = 8
+[2026-12-14 21:08:31 UTC] [Z3] N=6: Testing k=9 (step timeout=414.0s, remaining N-budget=414.0s)...
+[2026-12-14 21:15:27 UTC] [UNKNOWN] N=6: k=9 timed out after 415.49s. Current best lower bound: k=8. Moving to next N.
+[2026-12-14 21:15:27 UTC] 
+--- TARGET N=7 (Budget: 10.04 h | Global Remaining: 55.88 h) ---
+[2026-12-14 21:15:28 UTC] [RECORD] N=7 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N7_k1.json & results/Verify_N7_k1.lean
+[2026-12-14 21:15:28 UTC] [WARM-START] N=7: Scanning 1D/2D modular templates + local search (budget=25.0s)...
+[2026-12-14 21:15:28 UTC] [RECORD] N=7 k=16 VERIFIED (warm_start_mod1d_a0_b2, 0.09s) -> results/record_N7_k16.json & results/Verify_N7_k16.lean
+[2026-12-14 21:15:28 UTC] [RECORD] N=7 k=17 VERIFIED (warm_start_mod1d_a0_b5, 0.16s) -> results/record_N7_k17.json & results/Verify_N7_k17.lean
+[2026-12-14 21:15:53 UTC] [WARM-START] N=7 finished in 25.00s (12810 ILS iterations). Starting record best_k = 17
+[2026-12-14 21:15:53 UTC] [Z3] N=7: Testing k=18 (step timeout=36133.1s, remaining N-budget=36133.1s)...
+[2026-12-14 21:49:18 UTC] [RECORD] N=7 k=18 VERIFIED (z3_parallel, 2005.37s) -> results/record_N7_k18.json & results/Verify_N7_k18.lean
+[2026-12-14 21:49:18 UTC] [Z3] N=7: Testing k=19 (step timeout=34127.3s, remaining N-budget=34127.3s)...
+[2026-12-14 22:18:22 UTC] [RECORD] N=7 k=19 VERIFIED (z3_parallel, 1743.08s) -> results/record_N7_k19.json & results/Verify_N7_k19.lean
+[2026-12-14 22:18:22 UTC] [Z3] N=7: Testing k=20 (step timeout=32383.8s, remaining N-budget=32383.8s)...
+[2026-12-15 07:18:09 UTC] [UNKNOWN] N=7: k=20 timed out after 32386.78s. Current best lower bound: k=19. Moving to next N.
+[2026-12-15 07:18:09 UTC] 
+--- TARGET N=8 (Budget: 22.04 h | Global Remaining: 45.84 h) ---
+[2026-12-15 07:18:09 UTC] [RECORD] N=8 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N8_k1.json & results/Verify_N8_k1.lean
+[2026-12-15 07:18:09 UTC] [WARM-START] N=8: Scanning 1D/2D modular templates + local search (budget=60.0s)...
+[2026-12-15 07:18:09 UTC] [RECORD] N=8 k=22 VERIFIED (warm_start_mod2d_a2_b4, 0.10s) -> results/record_N8_k22.json & results/Verify_N8_k22.lean
+[2026-12-15 07:18:09 UTC] [RECORD] N=8 k=24 VERIFIED (warm_start_lifted_prev_N, 0.19s) -> results/record_N8_k24.json & results/Verify_N8_k24.lean
+[2026-12-15 07:18:10 UTC] [RECORD] N=8 k=25 VERIFIED (warm_start_mod2d_a0_b2, 0.27s) -> results/record_N8_k25.json & results/Verify_N8_k25.lean
+[2026-12-15 07:18:10 UTC] [RECORD] N=8 k=26 VERIFIED (warm_start_ils_iter24, 0.64s) -> results/record_N8_k26.json & results/Verify_N8_k26.lean
+[2026-12-15 07:19:09 UTC] [WARM-START] N=8 finished in 60.01s (13074 ILS iterations). Starting record best_k = 26
+[2026-12-15 07:19:09 UTC] [Z3] N=8: Testing k=27 (step timeout=21600.0s, remaining N-budget=79298.1s)...
+[2026-12-15 13:19:13 UTC] [UNKNOWN] N=8: k=27 timed out after 21603.88s. Current best lower bound: k=26. Moving to next N.
+[2026-12-15 13:19:14 UTC] 
+--- TARGET N=9 (Budget: 39.07 h | Global Remaining: 39.82 h) ---
+[2026-12-15 13:19:14 UTC] [RECORD] N=9 k=1 VERIFIED (trivial_origin, 0.00s) -> results/record_N9_k1.json & results/Verify_N9_k1.lean
+[2026-12-15 13:19:14 UTC] [WARM-START] N=9: Scanning 1D/2D modular templates + local search (budget=90.0s)...
+[2026-12-15 13:19:14 UTC] [RECORD] N=9 k=27 VERIFIED (warm_start_lifted_prev_N, 0.11s) -> results/record_N9_k27.json & results/Verify_N9_k27.lean
+[2026-12-15 13:20:44 UTC] [WARM-START] N=9 finished in 90.02s (10357 ILS iterations). Starting record best_k = 27
+[2026-12-15 13:20:44 UTC] [Z3] N=9: Testing k=28 (step timeout=21600.0s, remaining N-budget=140561.3s)...

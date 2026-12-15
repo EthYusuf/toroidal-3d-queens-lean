@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, datasets, or Lean 4 verification certificates, please cite it as below."
+title: "Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification"
+type: software
+authors:
+  - name: "[ADINIZ SOYADINIZ]"
+    orcid: "[ORCID-NUMARANIZ-YOKSA-SIL]"
+date-released: "2026-12-15"
+license: MIT
+version: "1.0.0"
+repository-code: "https://github.com/EthYusuf/toroidal-3d-queens-lean"
+keywords:
+  - combinatorics
+  - graph-theory
+  - 3d-torus-queens
+  - independent-set
+  - z3-smt-solver
+  - formal-verification
+  - lean4

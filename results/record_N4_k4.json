@@ -1,0 +1,32 @@
+{
+  "N": 4,
+  "k": 4,
+  "status": "SAT",
+  "source": "warm_start_mod2d_a0_b2",
+  "elapsed_seconds": 0.094,
+  "timestamp_utc": "2026-12-14T21:08:21.074592+00:00",
+  "verified_independent": true,
+  "lean_certificate": "results/Verify_N4_k4.lean",
+  "coords": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      1,
+      3,
+      2
+    ]
+  ]
+}

@@ -1,0 +1,53 @@
+-- Auto-generated Lean 4 formal verification certificate
+-- 3D Torus Independent Queens: Q_3^3, k = 1
+-- Generated: 2026-12-14 21:08:20 UTC
+
+set_option maxHeartbeats 4000000
+
+structure Coord3D where
+  x : Nat
+  y : Nat
+  z : Nat
+  deriving DecidableEq, BEq, Repr
+
+def inBounds (n : Nat) (c : Coord3D) : Bool :=
+  c.x < n && c.y < n && c.z < n
+
+def modDiff (n a b : Nat) : Nat :=
+  (b + n - a) % n
+
+def attacksTorus (n : Nat) (a b : Coord3D) : Bool :=
+  if a == b then true
+  else
+    let dx := modDiff n a.x b.x
+    let dy := modDiff n a.y b.y
+    let dz := modDiff n a.z b.z
+    let axis :=
+      (dy == 0 && dz == 0) ||
+      (dx == 0 && dz == 0) ||
+      (dx == 0 && dy == 0)
+    let faceDiag :=
+      (dz == 0 && (dx == dy || (dx + dy) % n == 0)) ||
+      (dy == 0 && (dx == dz || (dx + dz) % n == 0)) ||
+      (dx == 0 && (dy == dz || (dy + dz) % n == 0))
+    let spaceDiag :=
+      (dx == dy && dy == dz) ||
+      (dx == dy && (dx + dz) % n == 0) ||
+      (dx == dz && (dx + dy) % n == 0) ||
+      (dy == dz && (dx + dy) % n == 0)
+    axis || faceDiag || spaceDiag
+
+def checkPairs (n : Nat) : List Coord3D -> Bool
+  | [] => true
+  | c :: cs => cs.all (fun other => !attacksTorus n c other) && checkPairs n cs
+
+def isValidPlacement (n : Nat) (coords : List Coord3D) : Bool :=
+  coords.all (inBounds n) && checkPairs n coords
+
+def coords : List Coord3D := [
+  { x := 0, y := 0, z := 0 }
+]
+
+theorem record_N3_k1_count : coords.length = 1 := by decide
+
+theorem record_N3_k1_valid : isValidPlacement 3 coords = true := by decide

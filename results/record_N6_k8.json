@@ -1,0 +1,52 @@
+{
+  "N": 6,
+  "k": 8,
+  "status": "SAT",
+  "source": "warm_start_lifted_prev_N",
+  "elapsed_seconds": 0.077,
+  "timestamp_utc": "2026-12-14T21:08:26.050052+00:00",
+  "verified_independent": true,
+  "lean_certificate": "results/Verify_N6_k8.lean",
+  "coords": [
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      3
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      4
+    ],
+    [
+      3,
+      0,
+      5
+    ],
+    [
+      3,
+      3,
+      1
+    ],
+    [
+      4,
+      1,
+      3
+    ]
+  ]
+}

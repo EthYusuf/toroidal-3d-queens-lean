@@ -1,11 +1,17 @@
 # Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25243998.svg)](https://doi.org/10.5281/zenodo.25243998)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
+[![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper%20License-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE-CC-BY-4.0.txt)
 [![Lean 4](https://img.shields.io/badge/Verified%20with-Lean%204.37.0-brightgreen.svg)](results/)
 [![Solver: Z3](https://img.shields.io/badge/Solver-Parallel%20Z3%205.5.0-orange.svg)](discovery_56h.py)
 
-This repository provides a reproducible hybrid discovery pipeline (`discovery_56h.py`), verified witness datasets (`results/record_*.json`), and **100% kernel-checked Lean 4 formal certificates** (`results/Verify_*.lean`) for the **Maximum Independent Queens Number** $\alpha(Q_N^3)$ on the 3-dimensional toroidal chessboard $Q_N^3$.
+This repository provides a reproducible hybrid discovery pipeline (`discovery_56h.py`), verified witness datasets (`results/record_*.json`), **100% kernel-checked Lean 4 formal certificates** (`results/Verify_*.lean`), and full bilingual research manuscripts (**Turkish & English PDFs**) for the **Maximum Independent Queens Number** $\alpha(Q_N^3)$ on the 3-dimensional toroidal chessboard $Q_N^3$.
+
+### Scientific Manuscripts (© 2026 Muhammed Yusuf Adın — CC BY 4.0)
+- **English Manuscript (PDF, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_EN.pdf`](paper/Toroidal_3D_Queens_EN.pdf)
+- **Turkish Manuscript (PDF, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_TR.pdf`](paper/Toroidal_3D_Queens_TR.pdf)
+- **Cryptographic Integrity Manifest (SHA-256):** [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
 
 ---
 

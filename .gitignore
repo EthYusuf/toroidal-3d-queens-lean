@@ -24,3 +24,6 @@ desktop.ini
 *.olean
 *.ilean
 *.c
+
+# Auto-generated intermediate equation cache
+paper/equations/

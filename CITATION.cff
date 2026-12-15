@@ -3,8 +3,8 @@ message: "If you use this software, datasets, or Lean 4 verification certificate
 title: "Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification"
 type: software
 authors:
-  - name: "[ADINIZ SOYADINIZ]"
-    orcid: "[ORCID-NUMARANIZ-YOKSA-SIL]"
+  - family-names: "Adın"
+    given-names: "Muhammed Yusuf"
 date-released: "2026-12-15"
 license: MIT
 version: "1.0.0"

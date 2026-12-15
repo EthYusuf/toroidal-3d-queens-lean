@@ -125,7 +125,7 @@ If you use this work, please cite it using [`CITATION.cff`](CITATION.cff) or the
 
 ```bibtex
 @software{toroidal_3d_queens_lean_2026,
-  author       = {[ADINIZ SOYADINIZ]},
+  author       = {Adın, Muhammed Yusuf},
   title        = {Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification},
   year         = {2026},
   month        = dec,

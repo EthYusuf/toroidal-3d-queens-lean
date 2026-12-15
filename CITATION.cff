@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, datasets, manuscripts, or Lean 4 verification certificates, please cite it as below."
-title: "Formal Discovery of Independence Bounds for Toroidal 3D Queen Graphs via Hybrid Modular-SAT Search and Lean 4 Verification"
+title: "Independence Numbers and Bounds for Three-Dimensional Toroidal Queen Graphs (Q_N^3) for 3 <= N <= 10"
 type: software
 authors:
   - family-names: "Adın"
@@ -8,14 +8,14 @@ authors:
 date-released: "2026-12-15"
 doi: "10.5281/zenodo.25243997"
 license: MIT
-version: "2.0.0"
+version: "2.1.0"
 repository-code: "https://github.com/EthYusuf/toroidal-3d-queens-lean"
 keywords:
   - combinatorics
-  - graph-theory
-  - 3d-torus-queens
-  - independent-set
-  - modular-lattices
-  - z3-smt-solver
-  - formal-verification
+  - queens-graph
+  - torus
+  - independence-number
+  - modular-lattice
+  - sat-solving
+  - z3
   - lean4

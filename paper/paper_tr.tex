@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[margin=2.2cm]{geometry}
+\usepackage[margin=2.3cm]{geometry}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \setmonofont[Scale=0.86]{Consolas}
@@ -25,20 +25,25 @@
     linkcolor=navy,
     citecolor=teal,
     urlcolor=navy,
-    pdftitle={Üç Boyutlu Torus Vezir Çizgelerinde Bağımsızlık Sınırlarının Hibrit Modüler-SAT Arama ve Lean 4 Biçimsel Doğrulaması ile Keşfi},
-    pdfauthor={Muhammed Yusuf Adın},
-    pdfsubject={Kombinatorik Çizge Teorisi, SAT Çözücüler, Lean 4 Biçimsel Doğrulama},
-    pdfkeywords={3B Torus Vezir Çizgesi, Bağımsızlık Sayısı, Modüler Kafesler, B3 Simetri Kırma, Z3, Lean 4}
+    pdftitle={3 <= N <= 10 Icin Uc Boyutlu Torus Vezir Cizgelerinde Bagimsizlik Sayilari ve Sinirlar},
+    pdfauthor={Muhammed Yusuf Adin},
+    pdfsubject={05C69, 05C35},
+    pdfkeywords={bağımsızlık sayısı, vezir çizgesi, torus, modüler kafes, SAT, Lean 4}
 }
 
 \newtheorem{theorem}{Teorem}
 \newtheorem{proposition}{Önerme}
+\newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Sonuç}
+\theoremstyle{remark}
+\newtheorem{remark}{Not}
+
 \renewcommand{\proofname}{İspat}
 \renewcommand{\abstractname}{Özet}
 \renewcommand{\figurename}{Şekil}
 \renewcommand{\tablename}{Tablo}
 \renewcommand{\refname}{Kaynakça}
+\renewcommand{\appendixname}{Ek}
 
 \lstdefinelanguage{Lean4}{
     keywords={structure,where,def,let,if,then,else,theorem,by,decide,deriving,fun,set_option},
@@ -56,21 +61,21 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\color{slate} 3B Torus Vezir Çizgeleri ve Lean 4 Biçimsel Doğrulaması}
-\fancyhead[R]{\footnotesize\color{slate} Konsept DOI: 10.5281/zenodo.25243997}
+\fancyhead[L]{\footnotesize\color{slate} 3B Torus Vezir Çizgelerinde ($Q_N^3$) Bağımsızlık Sayıları ve Sınırlar}
+\fancyhead[R]{\footnotesize\color{slate} M.~Y.~Adın}
 \fancyfoot[L]{\footnotesize\color{slate} \copyright\ 2026 Muhammed Yusuf Adın (CC BY 4.0)}
 \fancyfoot[R]{\footnotesize\color{slate} Sayfa \thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 
 \captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2.5em}
 
-\title{\vspace{-1.0cm}\textbf{\color{navy} Üç Boyutlu Torus Vezir Çizgelerinde ($Q_N^3$) Bağımsızlık Sınırlarının Hibrit Modüler-SAT Arama ve Lean 4 Biçimsel Doğrulaması ile Keşfi}}
+\title{\vspace{-0.8cm}\textbf{$3 \le N \le 10$ İçin Üç Boyutlu Torus Vezir Çizgelerinde ($Q_N^3$) Bağımsızlık Sayıları ve Sınırlar}}
 
 \author{
-    \textbf{Muhammed Yusuf Adın}\\[4pt]
-    \small Bağımsız Araştırmacı\\
-    \small Açık Kaynak Arşivi ve Biçimsel Sertifikalar: \href{https://doi.org/10.5281/zenodo.25243997}{\texttt{10.5281/zenodo.25243997}}
+    Muhammed Yusuf Adın\\[3pt]
+    \small Bağımsız Araştırmacı
 }
 \date{15 Aralık 2026}
 
@@ -79,181 +84,259 @@
 \thispagestyle{fancy}
 
 \begin{abstract}
-Üç boyutlu torus vezir çizgesi $Q_N^3$, klasik $N$-Vezir problemini ayrık 3-torus $(\mathbb{Z}/N\mathbb{Z})^3$ üzerine genelleştirir; iki köşe, modüler fark vektörleri $13$ vezir tehdit doğrusundan (3 koordinat ekseni, 6 yüzey köşegeni ve 4 uzay köşegeni) herhangi biri üzerinde yer aldığında komşudur. Bu çalışmada, $\gcd(N, 210) > 1$ koşulu nedeniyle hiçbir tekil iki boyutlu modüler afin kafesin $N^2$ güvercin yuvası üst sınırına ulaşamadığı tüm alt-kuadratik rejim $N \in \{3, \dots, 10\}$ boyunca bağımsızlık sayısı $\alpha(Q_N^3)$ incelenmektedir. Klarner (1967) ile Barr ve Rao (2006) tarafından ortaya konulan modüler kafes karakterizasyonunun üzerine inşa edilerek, her $m \ge 1$ için 3'e bölünebilirlik tabanlı kesin klik-bölüntüsü üst sınırı $\alpha(Q_{3m}^3) \le m^3$ kanıtlanmış ve bu kuramsal sonuç; 1B/2B modüler tohumlama, 8 çekirdekli bitmask hızlandırmalı 1-2 takaslı Yinelenen Yerel Arama (ILS), sağlam öteleme ve oktahedral $B_3$ kanonik koni simetri kırması ($48N^3$ indirgeme faktörü) ile Paralel Z3 (v5.5.0) çözücüsünü birleştiren bütünleşik bir boru hattıyla desteklenmiştir. Beş boyut kesin olarak kapatılmıştır---$\alpha(Q_3^3) = 1$, $\alpha(Q_4^3) = 4$, $\alpha(Q_5^3) = 7$, $\alpha(Q_6^3) = 8$ ve $\alpha(Q_9^3) = 27$---ve kalan alt-kuadratik boyutlar için güçlü doğrulanmış alt sınırlar elde edilmiştir: $\alpha(Q_7^3) \ge 19$, $\alpha(Q_8^3) \ge 26$ ve $\alpha(Q_{10}^3) \ge 52$. Bildiğimiz kadarıyla bu çalışma, alt-kuadratik rejimdeki 3B torus vezir çizgeleri için kendi kendine yeten, çekirdek onaylı ilk Lean~4 biçimsel sertifikalarını ve bütünleşik $B_3$-simetri-kırmalı Z3 keşif hattını sunmaktadır. Üretilen 22 Lean~4 (v4.37.0) sertifikasının tamamı, sıfır \texttt{sorry}, sıfır özel aksiyom ve \texttt{exit\_code = 0} ile saf çekirdek indirgemesi (\texttt{by decide}) üzerinden derlenmektedir.
+$(\mathbb{Z}/N\mathbb{Z})^3$ köşe kümesi üzerinde tanımlanan üç boyutlu torus vezir çizgesi $Q_N^3$ içinde iki farklı köşe, ancak ve ancak modüler farkları $\{-1,0,1\}^3 \setminus \{(0,0,0)\}$ kümesinin ürettiği $13$ doğrudan biri üzerinde yer aldığında komşudur. $\gcd(N, 210) = 1$ olduğunda bilinen modüler doğrusal yapı $\alpha(Q_N^3) = N^2$ eşitliğini verir; böylece $3 \le N \le 10$ aralığı $\gcd(N, 210) > 1$ koşulunu sağlayan en küçük mertebeleri oluşturur. Bu çalışmada $V(Q_{3m}^3)$ kümesinin $27$-kliklere bölüntüsü kullanılarak her $m \ge 1$ için $\alpha(Q_{3m}^3) \le m^3$ üst sınırı kanıtlanmaktadır. Bu üst sınır; yinelenen yerel arama, simetri-kırmalı Z3 SAT/sözde-Boolean çözümü ve makine-kontrollü tanık sertifikalarıyla birleştirilerek $\alpha(Q_3^3) = 1$, $\alpha(Q_6^3) = 8$ ve $\alpha(Q_9^3) = 27$ kesin değerleri belirlenmiş; bağımsız dal-ve-sınır aramasıyla doğrulanan Z3 UNSAT çürütmelerine dayalı olarak $\alpha(Q_4^3) = 4$ ve $\alpha(Q_5^3) = 7$ elde edilmiş; kalan mertebeler için $\alpha(Q_7^3) \ge 19$, $\alpha(Q_8^3) \ge 26$ ve $\alpha(Q_{10}^3) \ge 52$ alt sınırları kurulmuştur. Tüm alt sınır tanıkları (açık bağımsız kümeler) ile $m \in \{1, 2, 3\}$ için $27$-klik özelliği Lean~4 içinde çekirdek indirgemesiyle doğrulanmış; buna karşılık $N \in \{4, 5\}$ için Z3 UNSAT üst sınırları Lean~4 içinde sertifikalandırılmamıştır.
 \end{abstract}
 
-\noindent\textbf{Anahtar Kelimeler:} 3B torus vezir çizgesi, bağımsızlık sayısı, modüler afin kafesler, klik bölüntüsü, oktahedral simetri kırma, Z3 SAT/PB çözücü, Lean~4 biçimsel doğrulama.
+\noindent\textbf{MSC 2020:} 05C69, 05C35.\\
+\noindent\textbf{Anahtar Kelimeler:} bağımsızlık sayısı, vezir çizgesi, torus, modüler kafes, SAT, Lean~4.
 
 \section{Giriş}
-Genelleştirilmiş vezir çizgelerinin bağımsızlık sayısını belirlemek, ekstremal kombinatorik, ayrık geometri ve otomatik akıl yürütme alanlarının kesişiminde yer alan temel bir problemdir \cite{bell2009}. Sınırlı klasik satranç tahtasının kenar etkileri öteleme tekdüzeliğini bozarken, $N \times N \times N$ kafesinin karşılıklı yüzlerinin özdeşleştirilmesi köşe-geçişli üç boyutlu ayrık torusu $(\mathbb{Z}/N\mathbb{Z})^3$ oluşturur. Bu torus topolojisi üzerinde her vezir, uzunluğu $N$ olan $13$ döngüsel doğru boyunca tehdit uygular.
+Standart ve genelleştirilmiş satranç tahtaları üzerinde birbirini tehdit etmeyen maksimum vezir sayısını belirlemek kombinatorikte klasik bir problemdir \cite{bell2009}. $N \times N \times N$ kübik ızgarasının karşılıklı yüzleri mod $N$'ye göre özdeşleştirildiğinde, köşe-geçişli $(\mathbb{Z}/N\mathbb{Z})^3$ grubu üzerinde üç boyutlu torus vezir çizgesi $Q_N^3$ elde edilir. $Q_N^3$ içindeki her köşe; 3 koordinat ekseni, 6 yüzey köşegeni ve 4 uzay köşegenine karşılık gelen $N$ uzunluklu $13$ döngüsel doğru üzerinde bulunur.
 
-Yüksek boyutlarda Klarner \cite{klarner1967} ile Barr ve Rao \cite{barr2006}, $N$ küçük asal bölenlerden kaçındığında modüler doğrusal yapıların $N^2$ güvercin yuvası üst sınırına tam olarak ulaştığını göstermiştir. Özel olarak $d = 3$ için $\gcd(N, 210) = 1$ ($210 = 2 \cdot 3 \cdot 5 \cdot 7$) koşulu $N = 11$'den başlayarak $\alpha(Q_N^3) = N^2$ eşitliğini garanti eder. Dolayısıyla $N \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ sonlu penceresi, modüler engellerin yüksek karmaşıklıklı kombinatorik paketleme yapıları doğurduğu ve olasılık uzayının $2^{N^3}$ düzeyinde patladığı ($N = 10$ için $2^{1000} \approx 10^{301}$) tüm \emph{alt-kuadratik rejimi} oluşturur.
+$V(Q_N^3)$ kümesi herhangi bir koordinat ekseni boyunca $N^2$ paralel doğruya bölündüğünden her $N \ge 1$ için $\alpha(Q_N^3) \le N^2$ eşitsizliği geçerlidir. Bilinen modüler doğrusal yapılar, $N = 11$'den başlayarak $\gcd(N, 210) = 1$ ($210 = 2 \cdot 3 \cdot 5 \cdot 7$) olduğunda $\alpha(Q_N^3) = N^2$ üst sınırına ulaşıldığını gösterir \cite{klarner1967,barr2006,williams2024}. $N \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ mertebelerinin tamamı $210$ ile ortak bir asal çarpana sahip olduğundan bu yapı doğrudan uygulanamaz ve $2^{N^3}$ alt küme üzerinde kaba kuvvet sayımı büyük mertebelerde hesaplamalı olarak olanaksızdır.
 
-Bildiğimiz kadarıyla bu çalışma, alt-kuadratik rejimdeki 3B torus vezir çizgeleri için kendi kendine yeten, çekirdek onaylı ilk Lean~4 biçimsel sertifikalarını ve bütünleşik $B_3$-simetri-kırmalı Z3 keşif hattını sunmaktadır. Temel katkılarımız şunlardır:
+Bu makalede $3 \le N \le 10$ aralığında $\alpha(Q_N^3)$ değeri; temel klik-bölüntüsü ve katman-kesit üst sınırları, yerel arama, Z3 \cite{demoura2008} içinde simetri-kırmalı SAT/sözde-Boolean çözümü ve Lean~4 \cite{demoura2021} tanık doğrulaması bir araya getirilerek incelenmektedir:
 \begin{enumerate}
-    \item \textbf{Eksiksiz Alt-Kuadratik Kapsama ($N = 3 \dots 10$):} Kesin değerler $\alpha(Q_3^3) = 1$, $\alpha(Q_4^3) = 4$, $\alpha(Q_5^3) = 7$, $\alpha(Q_6^3) = 8$, $\alpha(Q_9^3) = 27$ ve doğrulanmış alt sınırlar $\alpha(Q_7^3) \ge 19$, $\alpha(Q_8^3) \ge 26$, $\alpha(Q_{10}^3) \ge 52$.
-    \item \textbf{Kesin 3'e Bölünebilirlik Üst Sınırı (Teorem~\ref{thm:div3}):} $V(Q_{3m}^3)$ kümesinin $m^3$ adet ayrık $27$-klike bölünmesiyle her $m \ge 1$ için $\alpha(Q_{3m}^3) \le m^3$ kanıtı ve $m \in \{1, 2, 3\}$ için Lean~4 biçimsel doğrulaması.
-    \item \textbf{Hibrit $B_3$-Simetri-Kırmalı Mimari:} Modüler tohumlama, 8 çekirdekli bitmask plato/1-2-takas ILS ve Paralel Z3 (v5.5.0) içinde sağlam $48N^3$ simetri kırma bütünleşmesi.
-    \item \textbf{\%100 Çekirdek Onaylı Lean~4 Arşivi:} Mathlib bağımlılığı olmayan 22 Lean~4 (v4.37.0) sertifikası (\texttt{TOTAL = 22, FAILED = 0}), SHA-256 doğrulama listesiyle Zenodo üzerinde kalıcı arşivlenmiştir \cite{adin2026}.
+    \item $V(Q_{3m}^3)$ kümesinin $m^3$ adet ayrık $27$-klike bölünmesiyle her $m \ge 1$ için kağıt üzerinde $\alpha(Q_{3m}^3) \le m^3$ kanıtlanmakta (Teorem~\ref{thm:div3}) ve bu sınır $3 \le N \le 10$ boyunca katman-kesit üst sınırı $\alpha(Q_N^3) \le N\alpha(Q_N^2)$ (Önerme~\ref{prop:slice}) ile karşılaştırılmaktadır.
+    \item Modüler afin tohum kümeleri, bitmask tabanlı yinelenen yerel arama (ILS) ve Z3 (v5.5.0) içinde öteleme ile oktahedral $B_3$ simetri kırması kullanılarak $\alpha(Q_3^3) \ge 1$, $\alpha(Q_4^3) \ge 4$, $\alpha(Q_5^3) \ge 7$, $\alpha(Q_6^3) \ge 8$, $\alpha(Q_7^3) \ge 19$, $\alpha(Q_8^3) \ge 26$, $\alpha(Q_9^3) \ge 27$ ve $\alpha(Q_{10}^3) \ge 52$ sağlayan açık bağımsız kümeler bulunmaktadır.
+    \item Teorem~\ref{thm:div3} ile birleştirildiğinde bu tanıklar $\alpha(Q_3^3) = 1$, $\alpha(Q_6^3) = 8$ ve $\alpha(Q_9^3) = 27$ eşitliklerini verir. $N = 4$ ve $N = 5$ için Z3 sırasıyla $k = 5$ ve $k = 8$ düzeylerinde UNSAT bildirir (ayrıca bağımsız Python dal-ve-sınır aramasıyla doğrulanmıştır) ve Lean~4'te sertifikalandırılmamış çözücü çıktısına bağlı olarak $\alpha(Q_4^3) = 4$ ve $\alpha(Q_5^3) = 7$ değerlerini verir.
+    \item Lean~4 (v4.37.0), alt sınır tanıklarını (açık bağımsız kümeleri) ve $m \in \{1, 2, 3\}$ için Teorem~\ref{thm:div3}'teki $27$-klik özelliğini çekirdek indirgemesiyle (\texttt{by decide}) doğrular; $N \in \{4, 5\}$ için Z3 UNSAT çürütmeleri Lean~4 içinde sertifikalandırılmamıştır.
 \end{enumerate}
 
-\section{Çizge Modeli ve Tehdit Geometrisi}
-$N \ge 3$ tam sayısı için \emph{3B torus vezir çizgesi} $Q_N^3 = (V, E)$, şu köşe kümesi üzerinde tanımlanır:
-\begin{equation}
+\section{İlgili Çalışmalar}
+İki boyutlu torus $N$-vezir problemi Pólya \cite{polya1918} ve Monsky \cite{monsky1989} tarafından çözülmüş ve her $N \ge 1$ için $\alpha(Q_N^2)$ tamamen belirlenmiştir (OEIS A085801 dizisi \cite{oeisA085801}); ayrıca modüler doğrusal yapılar için Klarner \cite{klarner1967} ve kapsamlı bir tarama için Bell ve Stevens \cite{bell2009} çalışmalarına bakılabilir. İki boyutlu torus üzerindeki vezir çizgelerinin çizge-kuramsal değişmezleri Burger, Cockayne ve Mynhardt \cite{burger2001} tarafından incelenmiştir.
+
+Yüksek boyutlarda Barr ve Rao \cite{barr2006}, $d$-boyutlu tahtalar üzerinde modüler hiperdüzlem yerleşimleri inşa etmiştir. Williams \cite{williams2024}, $d$-boyutlu torus $\mathbb{Z}_n^d$ üzerinde bağımsız vezirleri inceleyerek $n$ sayısının $2^d$'den küçük asal böleni olmadığında $n^{d-1}$ üst sınırına ulaşılabildiğini kanıtlamış; $d = 3$ boyutunda $n$ sayısı $6$ ile aralarında asal, $5$'in katı ve $25$'in katı olmadığında $n^2$ sınırına ulaşılamayacağını göstermiş; ayrıca her $d$ için $n^{d-1} - O(n^{d-2})$ büyüklüğünde yapılar vermiştir. Bildiğimiz kadarıyla literatürde $N \in \{3, \dots, 10\}$ aralığındaki $Q_N^3$ çizgeleri için yayımlanmış kesin değerlere rastlanmamıştır; bu çalışmanın katkısı, söz konusu aralıktaki değerlerin ve sınırların doğrulanmış tanık sertifikaları eşliğinde hesaplanmasıdır.
+
+\section{Çizge Formülasyonu ve Tehdit Geometrisi}
+$N \ge 3$ tam sayısı için \emph{üç boyutlu torus vezir çizgesi} $Q_N^3 = (V, E)$ şu köşe kümesine sahiptir:
+\[
     V(Q_N^3) = (\mathbb{Z}/N\mathbb{Z})^3 = \{0, 1, \dots, N-1\}^3, \qquad |V(Q_N^3)| = N^3.
-\end{equation}
-Sıfırdan farklı $3^3 - 1 = 26$ şah adım vektörünün kümesini $\mathcal{D}_{26} = \{-1, 0, 1\}^3 \setminus \{(0, 0, 0)\}$ ile gösterelim. $v$ ve $-v$ aynı $N$ mertebeli $\langle v \rangle \subset (\mathbb{Z}/N\mathbb{Z})^3$ döngüsel alt grubunu ürettiğinden, bu yönler $13$ kanonik tehdit doğrusuna $\mathcal{D}_{13}$ ayrılır: $3$ eksen, $6$ yüzey köşegeni ve $4$ uzay köşegeni (Şekil~\ref{fig:torus13}). İki farklı köşe $a = (x_1, y_1, z_1)$ ve $b = (x_2, y_2, z_2)$ ancak ve ancak şu koşul sağlandığında komşudur:
-\begin{equation}
+\]
+Girdileri $\{-1, 0, 1\}$ içinde olan $26$ sıfır-dışı adım vektörünü $\mathcal{D}_{26} = \{-1, 0, 1\}^3 \setminus \{(0, 0, 0)\}$ ile gösterelim. $v$ ve $-v$ aynı $\langle v \rangle \subset (\mathbb{Z}/N\mathbb{Z})^3$ döngüsel alt grubunu ürettiğinden, ikişer ikişer zıt olmayan $13$ temsilciden oluşan bir $\mathcal{D}_{13} \subset \mathcal{D}_{26}$ kümesi sabitlenir: $3$ koordinat ekseni vektörü, $6$ yüzey-köşegeni vektörü ve $4$ uzay-köşegeni vektörü (Şekil~\ref{fig:torus13}). İki farklı $a = (x_1, y_1, z_1)$ ve $b = (x_2, y_2, z_2)$ köşesi $Q_N^3$ içinde ancak ve ancak şu koşulda komşudur:
+\begin{equation}\label{eq:adj}
     \{a, b\} \in E(Q_N^3) \iff \exists\, t \in \{1, \dots, N-1\},\ \exists\, v \in \mathcal{D}_{13} : \ b \equiv a + t \cdot v \pmod{N}.
 \end{equation}
-Eşdeğer olarak $(\Delta x, \Delta y, \Delta z) = ((x_2 - x_1) \bmod N,\ (y_2 - y_1) \bmod N,\ (z_2 - z_1) \bmod N)$ modüler fark vektörü tanımlandığında $\{a, b\}$ kenarı şu üç cebirsel aileden birine karşılık gelir:
+$(\Delta x, \Delta y, \Delta z) = ((x_2 - x_1) \bmod N,\ (y_2 - y_1) \bmod N,\ (z_2 - z_1) \bmod N)$ yazıldığında $a \neq b$ için \eqref{eq:adj} koşulu şu üç durumdan birine eşdeğerdir:
 \begin{itemize}
-    \item \textbf{3 Eksen Doğrusu:} $(\Delta y = 0 \land \Delta z = 0) \lor (\Delta x = 0 \land \Delta z = 0) \lor (\Delta x = 0 \land \Delta y = 0)$.
-    \item \textbf{6 Yüzey Köşegeni:} Bir fark bileşeni sıfırken diğer iki bileşen $\Delta u = \Delta w$ veya $(\Delta u + \Delta w) \bmod N = 0$ eşitliğini sağlar.
-    \item \textbf{4 Uzay Köşegeni:} $\Delta x = \Delta y = \Delta z$ veya iki fark eşit olup üçüncüsü bunların mod $N$'de toplamsal tersidir.
+    \item \textbf{Eksen doğruları (3):} $(\Delta y = 0 \land \Delta z = 0) \lor (\Delta x = 0 \land \Delta z = 0) \lor (\Delta x = 0 \land \Delta y = 0)$.
+    \item \textbf{Yüzey köşegenleri (6):} $(\Delta x, \Delta y, \Delta z)$ bileşenlerinden biri $0$ olup kalan iki bileşen $\Delta u, \Delta w$ için $\Delta u = \Delta w$ veya $(\Delta u + \Delta w) \bmod N = 0$ sağlanır.
+    \item \textbf{Uzay köşegenleri (4):} $\Delta x = \Delta y = \Delta z$ veya iki bileşen eşit olup üçüncüsü mod $N$'de bunların toplamsal tersidir.
 \end{itemize}
-$Q_N^3$ çizgesinin bağımsızlık sayısı şöyle tanımlanır:
-\begin{equation}
-    \alpha(Q_N^3) = \max\big\{\,|I| : I \subseteq V(Q_N^3),\ \forall\, a \neq b \in I,\ \{a, b\} \notin E(Q_N^3)\,\big\}.
-\end{equation}
+$Q_N^3$ çizgesinin bağımsızlık sayısı $\alpha(Q_N^3) = \max\{|I| : I \subseteq V(Q_N^3),\ \forall\, a \neq b \in I,\ \{a, b\} \notin E(Q_N^3)\}$ olarak tanımlanır. Her $u \in V(Q_N^3)$ için kapalı komşuluk $\mathcal{N}[u] = \{u\} \cup \{w \in V(Q_N^3) : \{u, w\} \in E(Q_N^3)\}$ ile gösterilir.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.95\textwidth]{figures_tr/fig1_torus_and_13_directions.png}
-    \caption{(a) İki boyutlu $(\mathbb{Z}/5\mathbb{Z})^2$ kesitinde köşegenlerin modüler sarmalanması. (b) $(\mathbb{Z}/N\mathbb{Z})^3$ üzerinde orijinden geçen $13$ vezir tehdit doğrusu: $3$ koordinat ekseni (mavi), $6$ yüzey köşegeni (kesikli yeşil) ve $4$ uzay köşegeni (kırmızı).}
+    \includegraphics[width=0.92\textwidth]{figures_tr/fig1_torus_and_13_directions.png}
+    \caption{(a) İki boyutlu $(\mathbb{Z}/5\mathbb{Z})^2$ kesitinde köşegenlerin modüler sarmalanması. (b) $(\mathbb{Z}/N\mathbb{Z})^3$ içinde orijinden geçen $13$ vezir tehdit doğrusu: $3$ koordinat ekseni (mavi), $6$ yüzey köşegeni (kesikli yeşil) ve $4$ uzay köşegeni (kırmızı).}
     \label{fig:torus13}
 \end{figure}
 
-\section{Cebirsel Üst Sınırlar ve Kesin Rejimler}
+\section{Cebirsel Üst Sınırlar ve Bilinen Modüler Yapılar}
 
-\begin{proposition}[Güvercin Yuvası Üst Sınırı]
+\begin{proposition}[Güvercin yuvası sınırı]\label{prop:pigeon}
 Her $N \ge 1$ tam sayısı için $\alpha(Q_N^3) \le N^2$ sağlanır.
 \end{proposition}
 \begin{proof}
-$V(Q_N^3)$ köşe kümesi $N^2$ adet ikişer ikişer ayrık dikey $z$-ekseni doğrusuna $L_{x,y} = \{(x, y, z) : z \in \mathbb{Z}/N\mathbb{Z}\}$ bölünür. Her doğru $Q_N^3$ içinde bir $N$-klik oluşturduğundan herhangi bir bağımsız kümede en fazla bir köşe içerebilir; dolayısıyla $\alpha(Q_N^3) \le N^2$ olur.
+$V(Q_N^3)$ köşe kümesi $N^2$ adet ayrık dikey doğruya $L_{x,y} = \{(x, y, z) : z \in \mathbb{Z}/N\mathbb{Z}\}$ bölünür. $v = (0, 0, 1)$ için \eqref{eq:adj} gereği her $L_{x,y}$ kümesi $Q_N^3$ içinde $N$ büyüklüğünde bir kliktir ve herhangi bir bağımsız kümeden en fazla bir köşe içerebilir. Tüm $(x, y) \in (\mathbb{Z}/N\mathbb{Z})^2$ çiftleri üzerinden toplandığında $\alpha(Q_N^3) \le N^2$ elde edilir.
 \end{proof}
 
-\begin{theorem}[Modüler Afin Kafes Rejimi \cite{klarner1967,barr2006}]
-\label{thm:lattice}
-$\gcd(N, 210) = 1$ ($210 = 2 \cdot 3 \cdot 5 \cdot 7$) koşulunu sağlayan her $N \ge 1$ tam sayısı için iki boyutlu modüler afin kafes
-\begin{equation}
+Daha önceki modüler doğrusal yapılara \cite{klarner1967,barr2006} dayanan ve Williams'ın yapısının \cite{williams2024} $d = 3$ özel durumuna ($2^3 = 8$'den küçük asal bölen olmaması, yani $\gcd(N, 210) = 1$) karşılık gelen aşağıdaki bilinen sonuç, $\gcd(N, 210) = 1$ olduğunda Önerme~\ref{prop:pigeon}'in keskin olduğunu gösterir.
+
+\begin{theorem}[Bilinen modüler kafes yapısı; krş.\ \cite{klarner1967,barr2006,williams2024}]\label{thm:lattice}
+$\gcd(N, 210) = 1$ koşulunu sağlayan her $N \ge 1$ tam sayısı için iki boyutlu modüler doğrusal küme
+\[
     S_{2,5}(N) = \big\{\,(x,\ y,\ (2x + 5y) \bmod N) : x, y \in \mathbb{Z}/N\mathbb{Z}\,\big\}
-\end{equation}
-$Q_N^3$ içinde $N^2$ elemanlı bir bağımsız kümedir. Sonuç olarak $210$ ile aralarında asal olan tüm $N$ değerleri için $\alpha(Q_N^3) = N^2$ sağlanır (özel olarak $\alpha(Q_{11}^3) = 121$).
+\]
+$Q_N^3$ içinde $N^2$ büyüklüğünde bir bağımsız kümedir; dolayısıyla $\alpha(Q_N^3) = N^2$ olur.
 \end{theorem}
 \begin{proof}
-$S_{2,5}(N)$ içinden iki farklı $p_1 = (x_1, y_1, z_1)$ ve $p_2 = (x_2, y_2, z_2)$ köşesi alalım; $z$ bileşeni $(x, y)$ tarafından tekil biçimde belirlendiğinden $(\Delta x, \Delta y) = (x_2 - x_1, y_2 - y_1) \not\equiv (0, 0) \pmod{N}$ ve $\Delta z \equiv 2\Delta x + 5\Delta y \pmod{N}$ olur. Bu durum, $\Delta x \equiv \Delta y \equiv 0 \pmod{N}$ gerektiren dikey $z$-ekseni yönündeki $v = (0, 0, 1)$ tehdidini doğrudan imkânsız kılar. $(v_x, v_y) \neq (0, 0)$ olan kalan $12$ vezir yönü $v = (v_x, v_y, v_z) \in \mathcal{D}_{13}$ için bir tehdit ancak ve ancak $(\Delta x, \Delta y, \Delta z) \equiv t(v_x, v_y, v_z) \pmod{N}$ sağlayan $t \in \{1, \dots, N-1\}$ varsa oluşur; $\Delta x \equiv t v_x$ ve $\Delta y \equiv t v_y$ ifadeleri $\Delta z \equiv 2\Delta x + 5\Delta y \pmod{N}$ denkliğinde yerine konulduğunda $t(2v_x + 5v_y - v_z) \equiv 0 \pmod{N}$ doğrusal denkliği elde edilir. $L(v) = 2v_x + 5v_y - v_z$ doğrusal formu tüm $12$ dikey olmayan yön üzerinde hesaplandığında---$(1, 0, v_z)$ için $\{1, 2, 3\}$, $(0, 1, v_z)$ için $\{4, 5, 6\}$, $(1, 1, v_z)$ için $\{6, 7, 8\}$ ve $(1, -1, v_z)$ için $\{-4, -3, -2\}$---sıfırdan farklı her $|L(v)|$ değeri $\{1, 2, 3, 4, 5, 6, 7, 8\}$ kümesine düşer ve asal bölenleri yalnızca $\{2, 3, 5, 7\}$ kümesindedir. $\gcd(N, 210) = 1$ olduğundan her $12$ yön için $\gcd(L(v), N) = 1$ sağlanır; böylece $L(v)$ elemanı $\mathbb{Z}/N\mathbb{Z}$ halkasında tersinirdir ve $t \equiv 0 \pmod{N}$ çelişkisi doğar. Dolayısıyla $S_{2,5}(N)$ kümesi $N^2$ elemanlı bir bağımsız kümedir ve Önerme~1 ile birleşerek $\alpha(Q_N^3) = N^2$ eşitliğini kanıtlar.
+İspat bütünlük amacıyla dahil edilmiştir. $S_{2,5}(N)$ içinde birbirinden farklı $p_1 = (x_1, y_1, z_1)$ ve $p_2 = (x_2, y_2, z_2)$ köşelerini alalım ve $(\Delta x, \Delta y, \Delta z) \equiv p_2 - p_1 \pmod{N}$ koyalım. $S_{2,5}(N)$ üzerinde $z$ koordinatı $(x, y)$ ikilisinin fonksiyonu olduğundan $(\Delta x, \Delta y) \not\equiv (0, 0) \pmod{N}$ ve $\Delta z \equiv 2\Delta x + 5\Delta y \pmod{N}$ sağlanır. Özel olarak hiçbir çift, $\Delta x \equiv \Delta y \equiv 0 \pmod{N}$ gerektiren dikey $v = (0, 0, 1)$ yönünde çakışamaz. $(v_x, v_y) \neq (0, 0)$ olan kalan $12$ yönden biri $v = (v_x, v_y, v_z) \in \mathcal{D}_{13}$ ve bir $t \in \{1, \dots, N-1\}$ için \eqref{eq:adj} uyarınca $\{p_1, p_2\} \in E(Q_N^3)$ olduğunu varsayalım. $\Delta x \equiv t v_x$ ve $\Delta y \equiv t v_y$ ifadeleri $\Delta z \equiv 2\Delta x + 5\Delta y \pmod{N}$ denkliğinde yerine yazıldığında $t(2v_x + 5v_y - v_z) \equiv 0 \pmod{N}$ bulunur. $L(v) = 2v_x + 5v_y - v_z$ ifadesi dikey olmayan dört $(v_x, v_y)$ çifti ve $v_z \in \{-1, 0, 1\}$ için hesaplandığında: $(1, 0, v_z) \mapsto \{1, 2, 3\}$; $(0, 1, v_z) \mapsto \{4, 5, 6\}$; $(1, 1, v_z) \mapsto \{6, 7, 8\}$; ve $(1, -1, v_z) \mapsto \{-4, -3, -2\}$ değerlerini alır. Her değer $1 \le |L(v)| \le 8$ aralığındadır; dolayısıyla $L(v)$'nin tüm asal bölenleri $\{2, 3, 5, 7\}$ kümesindedir. $\gcd(N, 210) = 1$ olduğundan her durumda $\gcd(L(v), N) = 1$ sağlanır ve bu durum $t \equiv 0 \pmod{N}$ çelişkisini zorlar. Böylece $S_{2,5}(N)$ büyüklüğü $N^2$ olan bir bağımsız kümedir ve Önerme~\ref{prop:pigeon} ile $\alpha(Q_N^3) = N^2$ elde edilir.
 \end{proof}
 
-$N \in \{3, 4, 5, 6, 7, 8, 9, 10\}$ aralığındaki her tam sayı $210$ ile ortak bir asal çarpana sahip olduğundan Teorem~\ref{thm:lattice}, $N \le 10$ bölgesini tam alt-kuadratik rejim olarak ayırır. Bu rejimde $3$'ün katı olan boyutlar keskin bir kübik klik-bölüntüsü üst sınırı sağlar:
+Şimdi $\gcd(N, 6) > 1$ olduğunda Önerme~\ref{prop:pigeon}'i iyileştiren iki üst sınırı karşılaştıralım.
 
-\begin{theorem}[3'e Bölünebilirlik Klik Bölüntüsü Üst Sınırı]
-\label{thm:div3}
-Her $m \ge 1$ tam sayısı ve $N = 3m$ için torus vezir çizgesi şu eşitsizliği sağlar:
-\begin{equation}
+\begin{proposition}[Katman-kesit sınırı]\label{prop:slice}
+Her $N \ge 3$ tam sayısı için $\alpha(Q_N^3) \le N \cdot \alpha(Q_N^2)$ sağlanır; burada $Q_N^2$ iki boyutlu $N \times N$ torus vezir çizgesidir.
+\end{proposition}
+\begin{proof}
+$V(Q_N^3)$ kümesini $z \in \{0, \dots, N-1\}$ için $N$ yatay katmana $V_z = \{(x, y, z) : x, y \in \mathbb{Z}/N\mathbb{Z}\}$ ayıralım. Sabit bir $V_z$ katmanı içindeki iki farklı köşe $\Delta z = 0$ özelliğini sağlar ve $\mathcal{D}_{26}$ içinde $v_z = 0$ olan vektörler tam olarak $Q_N^2$ çizgesinin satır, sütun ve iki sarmal köşegen doğrusunu üreten $\{-1, 0, 1\}^2 \setminus \{(0, 0)\}$ içindeki sekiz iki-boyutlu şah adım vektörüdür. Dolayısıyla indüklenmiş alt çizge $Q_N^3[V_z]$, $Q_N^2$ çizgesine izomorftur. Herhangi bir bağımsız $I \subseteq V(Q_N^3)$ kümesi için her $I \cap V_z$ kesişimi $Q_N^3[V_z]$ içinde bağımsızdır ve $|I \cap V_z| \le \alpha(Q_N^2)$ eşitsizliğini sağlar. $N$ katman üzerinden toplandığında $|I| = \sum_{z=0}^{N-1} |I \cap V_z| \le N \cdot \alpha(Q_N^2)$ bulunur.
+\end{proof}
+
+Pólya--Monsky teoremi \cite{polya1918,monsky1989} (OEIS A085801 \cite{oeisA085801}) uyarınca $N \ge 3$ için
+\begin{equation}\label{eq:monsky}
+    \alpha(Q_N^2) =
+    \begin{cases}
+        N & \text{eğer } N \equiv 1, 5, 7, 11 \pmod{12},\\
+        N - 1 & \text{eğer } N \equiv 2, 10 \pmod{12},\\
+        N - 2 & \text{diğer durumlarda.}
+    \end{cases}
+\end{equation}
+$3 \mid N$ olduğunda üç boyutlu klik-bölüntüsü argümanı daha güçlü bir kübik üst sınır verir.
+
+\begin{theorem}[3'e bölünebilirlik klik-bölüntüsü sınırı]\label{thm:div3}
+Her $m \ge 1$ tam sayısı ve $N = 3m$ için
+\begin{equation}\label{eq:div3}
     \alpha(Q_{3m}^3) \le m^3 = \frac{N^3}{27}.
 \end{equation}
 Özel olarak $\alpha(Q_3^3) \le 1$, $\alpha(Q_6^3) \le 8$ ve $\alpha(Q_9^3) \le 27$ sağlanır.
 \end{theorem}
 \begin{proof}
-Her $(a, b, c) \in \{0, 1, \dots, m-1\}^3$ kalan üçlüsü için $27$ elemanlı şu alt-kafesi tanımlayalım:
-\begin{equation}
+Her $(a, b, c) \in \{0, 1, \dots, m-1\}^3$ için $27$ köşeli şu alt kümeyi tanımlayalım:
+\[
     G_{a,b,c} = \big\{\,(a + m i,\ b + m j,\ c + m r) : i, j, r \in \{0, 1, 2\}\,\big\} \subseteq V(Q_{3m}^3).
-\end{equation}
-Mod $m$ bölme algoritması gereği $m^3$ adet $G_{a,b,c}$ alt kümesi ikişer ikişer ayrıktır ve $V(Q_{3m}^3)$ kümesini bölüntüler ($m^3 \cdot 27 = (3m)^3$). Aynı $G_{a,b,c}$ alt-kafesinde yer alan herhangi iki farklı $p_1 = (a + m i_1, b + m j_1, c + m r_1)$ ve $p_2 = (a + m i_2, b + m j_2, c + m r_2)$ köşesini ele alalım. $i_1, i_2 \in \{0, 1, 2\}$ olduğundan $i_2 - i_1 \in \{-2, -1, 0, 1, 2\}$ farkı mod $3$'te tekil bir $v_x \in \{-1, 0, 1\}$ değerine denktir; dolayısıyla $m(i_2 - i_1) \equiv m v_x \pmod{3m}$ olur. Aynı işlem $j$ ve $r$ için uygulandığında $p_2 - p_1 \equiv m(v_x, v_y, v_z) \pmod{3m}$ ve $p_1 \neq p_2$ olduğundan $v = (v_x, v_y, v_z) \in \mathcal{D}_{26}$ elde edilir. $t = m \in \{1, \dots, 3m-1\}$ seçimi $\{p_1, p_2\} \in E(Q_{3m}^3)$ olduğunu gösterir. Dolayısıyla her $G_{a,b,c}$ bir $27$-kliktir ve herhangi bir bağımsız küme her klikten en fazla bir köşe seçebileceğinden $\alpha(Q_{3m}^3) \le m^3$ kanıtlanır.
+\]
+$m$ ile Öklid bölmesi gereği her $u \in \{0, \dots, 3m-1\}$ koordinatı $r_u \in \{0, \dots, m-1\}$ ve $q_u \in \{0, 1, 2\}$ olmak üzere tekil $u = r_u + m q_u$ gösterimine sahiptir; böylece $m^3$ adet $G_{a,b,c}$ kümesi ikişer ikişer ayrıktır ve $V(Q_{3m}^3)$ kümesini bölüntüler. Aynı $G_{a,b,c}$ kümesinde yer alan farklı $p_1 = (a + m i_1, b + m j_1, c + m r_1)$ ve $p_2 = (a + m i_2, b + m j_2, c + m r_2)$ köşelerini alalım. $i_1, i_2 \in \{0, 1, 2\}$ olduğundan $i_2 - i_1 \in \{-2, -1, 0, 1, 2\}$ farkı mod $3$'te tekil bir $v_x \in \{-1, 0, 1\}$ elemanına denktir; buradan $m(i_2 - i_1) \equiv m v_x \pmod{3m}$ çıkar. Aynı argüman ikinci ve üçüncü koordinatlara uygulandığında $p_1 \neq p_2$ için $(v_x, v_y, v_z) \in \mathcal{D}_{26}$ olmak üzere $p_2 - p_1 \equiv m(v_x, v_y, v_z) \pmod{3m}$ bulunur. Yönü $\mathcal{D}_{13}$ içine taşımak için gerekirse $v$ yerine $-v$ ve buna karşılık $t = m$ yerine $3m - m = 2m \in \{1, \dots, 3m-1\}$ seçildiğinde \eqref{eq:adj} koşulu sağlanır; yani $\{p_1, p_2\} \in E(Q_{3m}^3)$ olur. Dolayısıyla her $G_{a,b,c}$ bir $27$-kliktir ve herhangi bir bağımsız küme bu $m^3$ klikten her birini en fazla bir köşede kesebilir; bu da $\alpha(Q_{3m}^3) \le m^3$ eşitsizliğini kanıtlar.
 \end{proof}
 
-\begin{corollary}
-Lean~4 ile doğrulanmış \texttt{Verify\_N3\_k1.lean}, \texttt{Verify\_N6\_k8.lean} ve \texttt{Verify\_N9\_k27.lean} tanıklarıyla birleştirildiğinde Teorem~\ref{thm:div3} ($m \in \{1, 2, 3\}$ için \texttt{Verify\_Theorem2\_Div3.lean} içinde biçimsel olarak doğrulanmıştır), kesin bağımsızlık sayılarını $\alpha(Q_3^3) = 1$, $\alpha(Q_6^3) = 8$ ve $\alpha(Q_9^3) = 27$ olarak kilitler.
-\end{corollary}
-
-\section{Hibrit Keşif Hattı ve $B_3$ Simetri Kırması}
-Kalan alt-kuadratik boyutları ($N = 4, 5, 7, 8, 10$) araştırmak ve uygulanabilir boyutlarda kesin optimallik kanıtlamak amacıyla beş katmanlı otomatik keşif ve sertifikasyon mimarisi (\texttt{discovery\_56h.py} ve \texttt{tighten\_bounds.py}; Şekil~\ref{fig:pipeline}) geliştirilmiştir.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figures_tr/fig6_pipeline_architecture.png}
-    \caption{Bitmask çizge temsili, 8 çekirdekli paralel modüler/ILS ön-arama, $B_3$-simetri-kırmalı Paralel Z3 (v5.5.0), cebirsel sınırlama ve Lean~4 (v4.37.0) biçimsel sertifikasyonunu birleştiren uçtan uca mimari.}
-    \label{fig:pipeline}
-\end{figure}
-
-\subsection{Sağlam Öteleme ve Oktahedral $B_3$ Simetri Kırması}
-$\mathrm{Aut}(Q_N^3)$ otomorfizma grubu, $N^3$ torus ötelemesi ile $48$ elemanlı işaretli permütasyon (oktahedral) grubu $B_3$'ün ($3!$ eksen permütasyonu $\times 2^3$ modüler işaret çevirmesi $x \mapsto (-x) \bmod N$) yarı-direkt çarpımını içerir:
-\begin{equation}
-    |\mathrm{Aut}(Q_N^3)| \ge \big|(\mathbb{Z}/N\mathbb{Z})^3 \rtimes B_3\big| = 48 N^3.
-\end{equation}
-Tamlığı kaybetmeden eşdeğer arama dallarını budamak için iki sağlam kısıt uygulanır:
-\begin{enumerate}
-    \item \textbf{Öteleme Sabitlemesi:} $Q_{0,0,0} = \top$ sabitlenir ve kapalı komşuluğu $\mathcal{N}[\mathbf{0}]$ anında elenir (örneğin $Q_7^3$ üzerinde $343$ hücrenin $79$'u, yani $\%23{,}0$).
-    \item \textbf{Kanonik $B_3$ Konisi:} $k \ge 2$ için kalan her $p = (x, y, z) \in V \setminus \mathcal{N}[\mathbf{0}]$ köşesi, şu kanonik oktahedral koni içinde tekil bir $B_3$-yörünge temsilcisine $r(p) = \mathrm{sort}(\min(x, N-x), \min(y, N-y), \min(z, N-z))$ sahiptir:
-    \begin{equation}
-        C_N = \big\{\,(x_2, y_2, z_2) \in V(Q_N^3) \setminus \mathcal{N}[\mathbf{0}] : 0 \le x_2 \le y_2 \le z_2 \le \lfloor N/2 \rfloor\,\big\}.
-    \end{equation}
-    $\mathbf{0}$ içeren herhangi bir $k \ge 2$ boyutlu bağımsız $I$ kümesinde sözlük sırasıyla en küçük $c^* = \min_{p \in I \setminus \{\mathbf{0}\}} r(p)$ temsilcisini gerçekleştiren veziri $c^*$ noktasına taşıyan $B_3$ otomorfizması uygulandığında, $c^* \in I$ olan ve $r(p) < c^*$ sağlayan hiçbir köşenin seçilmediği izomorf bir çözüm elde edilir.
-\end{enumerate}
-$N = 7$ için $|C_7| = 10$ olup (Şekil~\ref{fig:sym}) $16.464\times$ simetrik kopya ($N = 8$ için $24.576\times$) elenir. Aktif hücreler ikili çakışma tümceleri $\neg Q_u \lor \neg Q_v$ ve doğal kardinalite kısıtı $\sum_{v \in V \setminus \mathcal{N}[\mathbf{0}]} Q_v \ge k - 1$ ile 8 iş parçacıklı Paralel Z3 (v5.5.0, paket \texttt{z3-solver 5.5.0.0}) çözücüsüne aktarılır \cite{demoura2008}.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.95\textwidth]{figures_tr/fig2_symmetry_breaking.png}
-    \caption{(a) $Q_7^3$ üzerinde simetri kırma indirgemesi: $(0,0,0)$ sabitlemesiyle elenen $79$ hücre, kalan $264$ aktif aday ve ikinci vezir için $10$ kanonik $B_3$ yörüngesi. (b) $0 \le x_2 \le y_2 \le z_2 \le 3$ içindeki $10$ kanonik $C_7$ temsilcisi.}
-    \label{fig:sym}
-\end{figure}
-
-\subsection{8 Çekirdekli Paralel Bitmask Modüler + Plato/1-2-Takas ILS}
-Z3 çağrısından önce her boyutta 1B modüler eğriler $(x, ax \bmod N, bx \bmod N)$, 2B afin düzlemler $(x, y, (ax+by) \bmod N)$, hiperdüzlem kosetleri ve $(N-1) \to N$ aktarımlı örüntüler taranır. Aday çözümler, en az bloklamalı açgözlü genişletme, tabu güdümlü 1-1 plato yürüyüşleri, 1-2 takas iyileştirmeleri (1 vezir çıkarıp birbirini tehdit etmeyen 2 vezir ekleme) ve yık-yeniden-kur pertürbasyonlarıyla 8 paralel süreçte geliştirilir; bu motor $N = 9$'da dakikada $>500.000$, $N = 10$'da dakikada $>220.000$ yerel arama geçişi gerçekleştirmektedir.
-
-\section{Deneysel Sonuçlar ($N = 3 \dots 10$)}
-Tablo~\ref{tab:results}, tüm alt-kuadratik rejim $N \in \{3, \dots, 10\}$ boyunca elde edilen kesin değerleri ve doğrulanmış alt sınırları özetlemektedir. Her tanık bağımsız saf Python doğrulayıcısından (\texttt{conflicts == 0}) ve Lean~4 (v4.37.0) çekirdek derlemesinden (\texttt{exit\_code = 0}) geçmiştir.
+Tablo~\ref{tab:upper}, $3 \le N \le 10$ aralığında Önerme~\ref{prop:pigeon}, \eqref{eq:monsky} aracılığıyla Önerme~\ref{prop:slice} ve Teorem~\ref{thm:div3} aritmetiğini karşılaştırmaktadır:
+\begin{itemize}
+    \item $N = 3$ ($3 \bmod 12$): $\alpha(Q_3^2) = 1$, $3 \cdot 1 = 3$, $3^2 = 9$, $(3/3)^3 = 1$ (en iyi: $1$, Teorem~\ref{thm:div3}).
+    \item $N = 4$ ($4 \bmod 12$): $\alpha(Q_4^2) = 2$, $4 \cdot 2 = 8$, $4^2 = 16$ (en iyi: $8$, Önerme~\ref{prop:slice}).
+    \item $N = 5$ ($5 \bmod 12$): $\alpha(Q_5^2) = 5$, $5 \cdot 5 = 25$, $5^2 = 25$ ($25$'te eşitlik; ayrıca Williams \cite{williams2024}, $\gcd(n,6)=1$, $5 \mid n$ ve $25 \nmid n$ olduğunda $\alpha(Q_n^3) < n^2$ olduğunu kanıtlar; bu da $\alpha(Q_5^3) \le 24$ verir).
+    \item $N = 6$ ($6 \bmod 12$): $\alpha(Q_6^2) = 4$, $6 \cdot 4 = 24$, $6^2 = 36$, $(6/3)^3 = 8$ (en iyi: $8$, Teorem~\ref{thm:div3}).
+    \item $N = 7$ ($7 \bmod 12$): $\alpha(Q_7^2) = 7$, $7 \cdot 7 = 49$, $7^2 = 49$ ($49$'da eşitlik).
+    \item $N = 8$ ($8 \bmod 12$): $\alpha(Q_8^2) = 6$, $8 \cdot 6 = 48$, $8^2 = 64$ (en iyi: $48$, Önerme~\ref{prop:slice}).
+    \item $N = 9$ ($9 \bmod 12$): $\alpha(Q_9^2) = 7$, $9 \cdot 7 = 63$, $9^2 = 81$, $(9/3)^3 = 27$ (en iyi: $27$, Teorem~\ref{thm:div3}).
+    \item $N = 10$ ($10 \bmod 12$): $\alpha(Q_{10}^2) = 9$, $10 \cdot 9 = 90$, $10^2 = 100$ (en iyi: $90$, Önerme~\ref{prop:slice}).
+\end{itemize}
 
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}cccccccl@{}}
 \toprule
-$N$ & $N^3$ & $\alpha(Q_N^3)$ & Durum & $k / N^2$ & Keşif / Üst Sınır & Lean~4 Sert. & Çekirdek Süresi \\
+$N$ & $N \bmod 12$ & $\alpha(Q_N^2)$ & Güvercin Yuv.\ $N^2$ & Kesit $N\alpha(Q_N^2)$ & Teo.~\ref{thm:div3} $(N/3)^3$ & En İyi Sınır & En İyi Kaynak \\
 \midrule
-3  & 27   & \textbf{1}   & Kesin      & \%11,1 & Z3 UNSAT (0,00s) \& Teo.~\ref{thm:div3} & \texttt{Verify\_N3\_k1}  & 1,46s \\
-4  & 64   & \textbf{4}   & Kesin      & \%25,0 & Mod2D + Z3 UNSAT (0,44s)                & \texttt{Verify\_N4\_k4}  & 1,28s \\
-5  & 125  & \textbf{7}   & Kesin      & \%28,0 & Mod1D + Z3 UNSAT (0,30s)                & \texttt{Verify\_N5\_k7}  & 1,31s \\
-6  & 216  & \textbf{8}   & Kesin      & \%22,2 & Aktarım (0,08s) + Teo.~\ref{thm:div3}   & \texttt{Verify\_N6\_k8}  & 1,34s \\
-7  & 343  & \textbf{19+} & Alt Sınır  & \%38,8 & Paralel Z3 5.5.0 (1743,08s)             & \texttt{Verify\_N7\_k19} & 1,48s \\
-8  & 512  & \textbf{26+} & Alt Sınır  & \%40,6 & Modüler + ILS (0,64s)                   & \texttt{Verify\_N8\_k26} & 1,51s \\
-9  & 729  & \textbf{27}  & Kesin      & \%33,3 & Aktarım (0,11s) + Teo.~\ref{thm:div3}   & \texttt{Verify\_N9\_k27} & 1,72s \\
-10 & 1000 & \textbf{52+} & Alt Sınır  & \%52,0 & 8-Çekirdek Bitmask ILS (60,66s)         & \texttt{Verify\_N10\_k52}& 24,76s \\
+3  & 3  & 1 & 9   & 3  & 1  & \textbf{1}  & Teorem~\ref{thm:div3} \\
+4  & 4  & 2 & 16  & 8  & -- & \textbf{8}  & Önerme~\ref{prop:slice} \\
+5  & 5  & 5 & 25  & 25 & -- & \textbf{25}$^{\dagger}$ & Eşit (Önerme~\ref{prop:pigeon}, \ref{prop:slice}) \\
+6  & 6  & 4 & 36  & 24 & 8  & \textbf{8}  & Teorem~\ref{thm:div3} \\
+7  & 7  & 7 & 49  & 49 & -- & \textbf{49} & Eşit (Önerme~\ref{prop:pigeon}, \ref{prop:slice}) \\
+8  & 8  & 6 & 64  & 48 & -- & \textbf{48} & Önerme~\ref{prop:slice} \\
+9  & 9  & 7 & 81  & 63 & 27 & \textbf{27} & Teorem~\ref{thm:div3} \\
+10 & 10 & 9 & 100 & 90 & -- & \textbf{90} & Önerme~\ref{prop:slice} \\
 \bottomrule
 \end{tabular}
-\caption{Alt-kuadratik rejim özeti ($N = 3 \dots 10$). Beş boyut ($N = 3, 4, 5, 6, 9$) kesin olarak kapatılmıştır; ara kayıtlar ve \texttt{Verify\_Theorem2\_Div3.lean} (1,76s) dahil toplam 22 Lean~4 (v4.37.0) sertifikası \texttt{exit\_code = 0} ile geçmiştir.}
-\label{tab:results}
+\caption{\eqref{eq:monsky} formülündeki $\alpha(Q_N^2)$ değerleri (OEIS A085801 \cite{oeisA085801}) kullanılarak $3 \le N \le 10$ için $\alpha(Q_N^3)$ üzerindeki temel cebirsel üst sınırların karşılaştırması. $^{\dagger}$$N = 5$ için Williams'ın ulaşılamazlık teoremi \cite{williams2024} $25$ sınırını $24$'e indirir.}
+\label{tab:upper}
 \end{table}
 
-Şekil~\ref{fig:3d}, \ref{fig:slices} ve \ref{fig:scaling}; 3B uzaysal dağılımları, $z$-katmanı kesitlerini, $k / N^2$ doluluk yoğunluğunu ve Lean~4 doğrulama sürelerini göstermektedir. $N = 7$ boyutunda hibrit ön-arama $0{,}16\text{ sn}$ içinde $k = 17$'ye ulaşmış, ardından Paralel Z3 sınırı $k = 18$ ($2005{,}37\text{ sn}$) ve $k = 19$ ($1743{,}08\text{ sn}$) seviyelerine yükseltmiştir. $N = 10$ ($1.000$ köşe) boyutunda 8 çekirdekli bitmask ILS yalnızca $60{,}66\text{ sn}$ içinde $k = 52$ ($N^2$ tavanının $\%52{,}0$'ı) düzeyine erişmiştir. $N = 6$ ($\%22{,}2$) ve $N = 9$ ($\%33{,}3$) boyutlarındaki doluluk düşüşleri, $3 \mid N$ olduğunda $k / N^2$ oranını $N / 27$ ile sınırlayan Teorem~\ref{thm:div3} tarafından eksiksiz açıklanmaktadır.
+\section{Arama Hattı ve Simetri Kırma}
+Açık alt sınır tanıklarını bulmak ve küçük $N$ değerlerinde kesinliği sınamak amacıyla Python dilinde hesaplamalı bir arama hattı (\texttt{discovery\_56h.py} ve \texttt{tighten\_bounds.py}; Şekil~\ref{fig:pipeline}) gerçekleştirilmiştir.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.98\textwidth]{figures_tr/fig3_3d_witnesses.png}
-    \caption{$N = 7\ (k = 19)$, $N = 8\ (k = 26)$ ve $N = 10\ (k = 52)$ doğrulanmış rekor tanıklarının 3B uzaysal dağılımları. Renk tonları $z$-katman yüksekliğini, noktalı dikey çizgiler $z = 0$ taban izdüşümünü göstermektedir.}
+    \includegraphics[width=0.96\textwidth]{figures_tr/fig6_pipeline_architecture.png}
+    \caption{Hesaplamalı hattın iş akışı: çizge ön-hesaplaması, çok çekirdekli modüler tohumlama ve yerel arama, simetri-kırmalı Z3 çözümü, Python çakışma testi ve Lean~4 tanık doğrulaması.}
+    \label{fig:pipeline}
+\end{figure}
+
+\subsection{Öteleme ve İşaretli Permütasyon Simetri Kırması}
+$\tau_a(p) = (p + a) \bmod N$ torus ötelemelerinin grubunu $T \cong (\mathbb{Z}/N\mathbb{Z})^3$ ile, $(\mathbb{Z}/N\mathbb{Z})^3$ üzerinde $\varepsilon \in \{\pm 1\}^3$ ve $\sigma \in S_3$ için $g_{\varepsilon,\sigma}(x_1, x_2, x_3) = (\varepsilon_1 x_{\sigma^{-1}(1)} \bmod N,\ \varepsilon_2 x_{\sigma^{-1}(2)} \bmod N,\ \varepsilon_3 x_{\sigma^{-1}(3)} \bmod N)$ biçiminde etki eden işaretli koordinat permütasyonlarının oktahedral grubunu $B_3 = \{\pm 1\}^3 \rtimes S_3$ ile gösterelim. Ötelemeler ve işaretli permütasyonlar $\mathcal{D}_{26}$ kümesini koruduğundan $T \rtimes B_3$ yarı-direkt çarpımı $Q_N^3$ üzerinde otomorfizma olarak etki eder. $N \ge 3$ için $x \mapsto (-x) \bmod N$ işaret çevirmeleri aşikâr değildir ($1 \not\equiv -1 \pmod N$ üzerinde farklı etki eder); dolayısıyla $|T \rtimes B_3| = 48 N^3$ mertebesindedir ($N = 7$ için $16.464$, $N = 8$ için $24.576$). Sonuç olarak her bağımsız kümenin $T \rtimes B_3$ altında en fazla $48N^3$ simetrik görüntüsü vardır; $(0,0,0)$ köşesinin sabitlenmesi ve en küçük yörüngeli ikinci vezirin kanonik koniye kısıtlanması SAT aramasında bu simetrik kopyaları ortadan kaldırır.
+
+$u \in \{0, \dots, N-1\}$ için $\mu_N(u) = \min(u, (N - u) \bmod N) \in \{0, \dots, \lfloor N/2 \rfloor\}$ ve $p = (x, y, z) \in V(Q_N^3)$ için yörünge anahtarı
+\[
+    r(p) = \mathrm{sort}\big(\mu_N(x),\ \mu_N(y),\ \mu_N(z)\big) \in \{0, \dots, \lfloor N/2 \rfloor\}^3
+\]
+olarak tanımlansın; burada $\mathrm{sort}$ üç tam sayıyı azalmayan sıraya dizer. $\mathbf{0} = (0, 0, 0)$ olmak üzere kanonik koni şöyle tanımlanır:
+\begin{equation}\label{eq:cone}
+    C_N = \big\{\,(x_2, y_2, z_2) \in V(Q_N^3) \setminus \mathcal{N}[\mathbf{0}] : 0 \le x_2 \le y_2 \le z_2 \le \lfloor N/2 \rfloor\,\big\}.
+\end{equation}
+
+\begin{lemma}[Kanonik koni indirgemesi]\label{lem:cone}
+$N \ge 3$ ve $k \ge 2$ olsun. $Q_N^3$ çizgesinin $|I| = k$ büyüklüğünde bir bağımsız $I$ kümesi içerdiğini varsayalım. Bu durumda $|I''| = k$ olan bir bağımsız $I'' \subseteq V(Q_N^3)$ kümesi ve bir $c^* \in C_N$ köşesi vardır ki:
+\begin{enumerate}
+    \item $\mathbf{0} \in I''$ ve $c^* \in I''$ sağlanır; ve
+    \item her $q \in I'' \setminus \{\mathbf{0}\}$ için $r(q) \ge_{\mathrm{lex}} c^*$ geçerlidir; dolayısıyla $r(q) <_{\mathrm{lex}} c^*$ sağlayan hiçbir $q$ köşesi $I''$ içinde yer almaz.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+İlk olarak her $g = g_{\varepsilon,\sigma} \in B_3$ ve $p = (x_1, x_2, x_3) \in V(Q_N^3)$ için $r(g(p)) = r(p)$ eşitliğini doğrulayalım. Herhangi bir $u \in \{0, \dots, N-1\}$ için $u = 0$ ise $(-u) \bmod N = 0$ olur; $1 \le u \le N-1$ ise $(-u) \bmod N = N - u$ olup $\mu_N(N - u) = \min(N - u, u) = \mu_N(u)$ sağlanır. Buradan her $\varepsilon_i \in \{\pm 1\}$ için $\mu_N(\varepsilon_i u \bmod N) = \mu_N(u)$ elde edilir. $\sigma \in S_3$ permütasyonunun uygulanması $\{\mu_N(x_1), \mu_N(x_2), \mu_N(x_3)\}$ çoklu-kümesini yalnızca kendi içinde yer değiştirir ve sıralı üçlüsü $r(p)$'yi değiştirmez.
+
+Şimdi herhangi bir $p_0 \in I$ seçelim ve $-p_0$ kadar öteleyerek $I' = \tau_{-p_0}(I)$ kümesini oluşturalım. $\tau_{-p_0} \in \mathrm{Aut}(Q_N^3)$ olduğundan $I'$ kümesi $\mathbf{0} \in I'$ içeren $k$ büyüklüğünde bir bağımsız kümedir ve her $p \in I' \setminus \{\mathbf{0}\}$ için $p \notin \mathcal{N}[\mathbf{0}]$ geçerlidir. $|I' \setminus \{\mathbf{0}\}| = k - 1 \ge 1$ olduğundan sözlük sırası $\le_{\mathrm{lex}}$ altında
+\[
+    c^* = \min_{p \in I' \setminus \{\mathbf{0}\}} r(p)
+\]
+değerini tanımlayalım ve $r(p^*) = c^*$ sağlayan bir $p^* = (x_1^*, x_2^*, x_3^*) \in I' \setminus \{\mathbf{0}\}$ seçelim. Her $i \in \{1, 2, 3\}$ için $\delta_i x_i^* \bmod N = \mu_N(x_i^*)$ yapacak $\delta_i \in \{\pm 1\}$ işaretlerini ve $(\mu_N(x_1^*), \mu_N(x_2^*), \mu_N(x_3^*))$ üçlüsünü azalmayan sıraya dizen bir $\sigma \in S_3$ permütasyonunu alalım. Önce $\delta$ işaret dönüşümünü, ardından $\sigma$ koordinat permütasyonunu uygulayan bileşke dönüşümü $g \in B_3$ ile gösterelim. Kuruluşu gereği $g(\mathbf{0}) = \mathbf{0}$ ve $g(p^*) = r(p^*) = c^*$ sağlanır.
+
+$I'' = g(I')$ koyalım. $g \in \mathrm{Aut}(Q_N^3)$ olduğundan $I''$, $g(\mathbf{0}) = \mathbf{0}$ ve $g(p^*) = c^*$ elemanlarını içeren $k$ büyüklüğünde bir bağımsız kümedir. $\mathbf{0}, c^* \in I''$ ve $c^* \neq \mathbf{0}$ olduğundan bağımsızlık $c^* \notin \mathcal{N}[\mathbf{0}]$ verir; $0 \le c_1^* \le c_2^* \le c_3^* \le \lfloor N/2 \rfloor$ ile birleştiğinde \eqref{eq:cone} tanımına göre $c^* \in C_N$ elde edilir. Son olarak her $q \in I'' \setminus \{\mathbf{0}\}$ bir $p \in I' \setminus \{\mathbf{0}\}$ için $q = g(p)$ biçimindedir ve $r$'nin $B_3$-değişmezliği uyarınca $r(q) = r(g(p)) = r(p) \ge_{\mathrm{lex}} c^*$ sağlanır. Dolayısıyla $r(q) <_{\mathrm{lex}} c^*$ olan hiçbir köşe $I''$ içinde yer almaz.
+\end{proof}
+
+\begin{remark}[Birim-çarpım otomorfizmaları]
+Her tersinir eleman (birim) $u \in (\mathbb{Z}/N\mathbb{Z})^\times$ için $(x, y, z) \mapsto (ux, uy, uz) \bmod N$ skaler çarpımı da $Q_N^3$ çizgesinin bir otomorfizmasıdır: $u$ ile çarpma \eqref{eq:adj} içindeki $\{1, \dots, N-1\}$ kümesini kendi içinde permüte ederek orijinden geçen $13$ doğrunun her birini kendi üzerine örter. $-1$ ile çarpma halihazırda $B_3$ içinde yer aldığından, birim ölçeklemeler $N \ge 3$ için orijin sabitleyici alt grubunu $B_3$ ötesinde $\varphi(N)/2$ çarpanı kadar genişletir ($(\mathbb{Z}/N\mathbb{Z})^\times$ grubunun $B_3$ ile yalnızca $\{\pm 1\}$ üzerinde kesiştiği mertebelerde). Uygulamamızda Z3 kodlamaları yalnızca $T \rtimes B_3$ simetrisini kırar ve ek birim-ölçekleme kısıtı eklemez; buna karşılık ön-arama aktarım adımı (\texttt{modular\_\allowbreak presearch\_\allowbreak seeds}), $N-1$ mertebesinden $N$ mertebesine tanık taşırken $u \in \{2, \dots, N-1\}$ skaler katlarını tarar.
+\end{remark}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures_tr/fig2_symmetry_breaking.png}
+    \caption{(a) $Q_7^3$ üzerinde orijin sabitlemesi ve kanonik koni gruplaması altında köşe sayıları (grup mertebesi $48N^3 = 16.464$): $79$ köşe $\mathcal{N}[\mathbf{0}]$ içinde kalır, $264$ köşe aktif kalır ve $|C_7| = 10$ olur. (b) $0 \le x_2 \le y_2 \le z_2 \le 3$ koşulunu sağlayan $C_7$ içindeki $10$ kanonik temsilci.}
+    \label{fig:sym}
+\end{figure}
+
+Z3 (v5.5.0, Python paketi \texttt{z3-solver 5.5.0.0}) \cite{demoura2008} içinde yalnızca $v \in V(Q_N^3) \setminus \mathcal{N}[\mathbf{0}]$ aktif köşeleri için $Q_v$ Boolean değişkenleri oluşturulur, komşu aktif köşeler için $\neg Q_u \lor \neg Q_v$ ikili çakışma tümceleri eklenir, $C_N$'nin sıralı elemanları üzerinde Lemma~\ref{lem:cone}'i kodlayan gösterge değişkenleri tanımlanır ve \texttt{AtLeast} ile $\sum_{v \in V \setminus \mathcal{N}[\mathbf{0}]} Q_v \ge k - 1$ kardinalite kısıtı dayatılır.
+
+\subsection{Modüler Tohumlama ve Bitmask Yinelenen Yerel Arama}
+Z3 çalıştırılmadan önce alt sınırlar dört deterministik tohum ailesiyle başlatılır: 1B modüler doğrular $\{(x, ax \bmod N, bx \bmod N)\}$, 2B modüler düzlemler $\{(x, y, (ax+by) \bmod N)\}$, modüler hiperdüzlem kosetleri $\{(x, y, z) : ax + by + cz \equiv 0 \pmod N\}$ ve bir önceki $N-1$ mertebesinden mod $N$'ye indirgenen koordinatlar. Tohumlar en az serbest komşu bloklayan köşeleri seçerek açgözlü biçimde genişletilir, ardından bitmask komşuluk maskeleri kullanılarak 8 işçi süreç üzerinde tabu-güdümlü 1-1 plato takasları, 1-2 takas iyileştirmeleri (bir köşeyi çıkarıp komşu olmayan iki serbest köşe ekleme) ve çoklu-köşe düşür-yeniden-doldur pertürbasyonlarıyla iyileştirilir.
+
+\section{Hesaplamalı Sonuçlar ($3 \le N \le 10$)}
+Tablo~\ref{tab:results}, $3 \le N \le 10$ için hesaplanan değerleri ve alt sınırları, Tablo~\ref{tab:upper}'deki en iyi cebirsel üst sınırlar ve Lean~4 tanık doğrulama süreleriyle birlikte özetlemektedir.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cccccccll@{}}
+\toprule
+$N$ & $N^3$ & AS & ÜS & Değer / Aralık & $k / N^2$ & Arama Yöntemi (Süre) & Lean~4 Dosyası & Lean \\
+\midrule
+3  & 27   & 1  & 1 (Teo.~\ref{thm:div3})      & \textbf{1}     & \%11,1 & Z3 UNSAT (0,00s), Teo.~\ref{thm:div3}  & \texttt{Verify\_N3\_k1}   & 1,46s \\
+4  & 64   & 4  & 4$^*$ (Z3) / 8               & \textbf{4}$^*$ & \%25,0 & Mod2B + Z3 UNSAT (0,44s)               & \texttt{Verify\_N4\_k4}   & 1,28s \\
+5  & 125  & 7  & 7$^*$ (Z3) / 24              & \textbf{7}$^*$ & \%28,0 & Mod1B + Z3 UNSAT (0,30s)               & \texttt{Verify\_N5\_k7}   & 1,31s \\
+6  & 216  & 8  & 8 (Teo.~\ref{thm:div3})      & \textbf{8}     & \%22,2 & Aktarım (0,08s) + Teo.~\ref{thm:div3}  & \texttt{Verify\_N6\_k8}   & 1,34s \\
+7  & 343  & 19 & 49 (Ön.~\ref{prop:pigeon})   & $[19,\ 49]$    & \%38,8 & Paralel Z3 5.5.0 (1743,08s)            & \texttt{Verify\_N7\_k19}  & 1,48s \\
+8  & 512  & 26 & 48 (Ön.~\ref{prop:slice})    & $[26,\ 48]$    & \%40,6 & Modüler + ILS (0,64s)                  & \texttt{Verify\_N8\_k26}  & 1,51s \\
+9  & 729  & 27 & 27 (Teo.~\ref{thm:div3})     & \textbf{27}    & \%33,3 & Aktarım (0,11s) + Teo.~\ref{thm:div3}  & \texttt{Verify\_N9\_k27}  & 1,72s \\
+10 & 1000 & 52 & 90 (Ön.~\ref{prop:slice})    & $[52,\ 90]$    & \%52,0 & 8-Çekirdek Bitmask ILS (60,66s)        & \texttt{Verify\_N10\_k52} & 24,76s \\
+\bottomrule
+\end{tabular}
+\caption{$3 \le N \le 10$ için alt sınırlar (AS), üst sınırlar (ÜS) ve Lean~4 (v4.37.0) tanık doğrulama sürelerinin özeti. $^*$$\alpha(Q_4^3) \le 4$ ve $\alpha(Q_5^3) \le 7$ üst sınırları Lean~4 içinde sertifikalandırılmamış Z3 UNSAT sonuçlarına (ve bağımsız dal-ve-sınır doğrulamasına) dayanır; en iyi temel cebirsel üst sınırlar sırasıyla $8$ ve $24$'tür.}
+\label{tab:results}
+\end{table}
+
+Şekil~\ref{fig:3d}, \ref{fig:slices} ve \ref{fig:scaling}; üç boyutlu koordinatları, $z$-kesiti dağılımlarını, $k/N^2$ doluluk oranlarını ve Lean~4 çalışma sürelerini göstermektedir. $N = 7$ üzerinde ön-arama yerel araması $0{,}16\text{ s}$ içinde $k = 17$'ye ulaşmış, ardından Z3 sırasıyla $k = 18$ ($2005{,}37\text{ s}$) ve $k = 19$ ($1743{,}08\text{ s}$) büyüklüğünde tanıklar bulmuş ve $k = 20$ adımında $32386{,}78\text{ s}$ sonunda zaman aşımına uğramıştır. $N = 8$ üzerinde yerel arama $0{,}64\text{ s}$ içinde $k = 26$'ya erişmiştir ($k = 27$ Z3'te $21603{,}88\text{ s}$ sonunda zaman aşımına uğramıştır). $N = 10$ üzerinde 8 çekirdekli bitmask ILS $60{,}66\text{ s}$ içinde $52$ vezirli bağımsız küme bulmuştur. \eqref{eq:div3} uyarınca Teorem~\ref{thm:div3}, $3 \mid N$ için $k/N^2 \le N/27$ sınırını verir ve bu sınıra $N = 3, 6$ ve $9$ mertebelerinde tam olarak ulaşılır.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures_tr/fig3_3d_witnesses.png}
+    \caption{$N = 7\ (k = 19)$, $N = 8\ (k = 26)$ ve $N = 10\ (k = 52)$ için doğrulanmış bağımsız kümelerin üç boyutlu saçılım grafikleri. İşaretçi renkleri $z$-yüksekliğini, noktalı çizgiler $z = 0$ düzlemine izdüşümü gösterir.}
     \label{fig:3d}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.99\textwidth]{figures_tr/fig4_layer_slices_N7_N10.png}
-    \caption{$N = 7\ (k = 19$, üst sıra) ve $N = 10\ (k = 52$, alt sıra) yerleşimlerinin eksiksiz $z$-katmanı kesit haritaları. Parantez içi sayılar her yatay katmandaki vezir adedini verir.}
+    \includegraphics[width=0.98\textwidth]{figures_tr/fig4_layer_slices_N7_N10.png}
+    \caption{$N = 7\ (k = 19$, üst sıra) ve $N = 10\ (k = 52$, alt sıra) için yatay $z$-kesiti doluluk haritaları. Parantez içindeki sayılar ilgili katmandaki vezir sayısını gösterir.}
     \label{fig:slices}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.97\textwidth]{figures_tr/fig5_scaling_and_bounds.png}
-    \caption{(a) Alt-kuadratik kapanışın ($N = 3 \dots 10$) güvercin yuvası üst sınırı $N^2$, Teorem~\ref{thm:div3} ($3 \mid N$ için $(N/3)^3$) ve Teorem~\ref{thm:lattice} ($N = 11 \Rightarrow \alpha = 121$) ile karşılaştırılması. (b) $k/N^2$ doluluk yoğunluğu ve Lean~4.37.0 çekirdek doğrulama süreleri (log ölçek).}
+    \includegraphics[width=0.95\textwidth]{figures_tr/fig5_scaling_and_bounds.png}
+    \caption{(a) $3 \le N \le 10$ aralığında hesaplanan değerler ve alt sınırların $N^2$, katman-kesit sınırı $N\alpha(Q_N^2)$, Teorem~\ref{thm:div3} ($3 \mid N$ için $(N/3)^3$) ve $N = 11$ (Teorem~\ref{thm:lattice} ile $\alpha = 121$) karşısındaki konumu. (b) $k/N^2$ doluluk oranı ve Lean~4.37.0 tanık doğrulama süreleri (log ölçek).}
     \label{fig:scaling}
 \end{figure}
 
-\section{Lean 4 Biçimsel Doğrulaması ve Tekrarlanabilirlik}
-Çözücü iç güvenilirliğinden bağımsız matematiksel kesinlik sağlamak amacıyla her yeni tanık, Mathlib gerektirmeyen kendi kendine yeten bir Lean~4 sertifikası (\texttt{results/Verify\_N\{N\}\_k\{k\}.lean}) üretir ve saf çekirdek indirgemesi (\texttt{by decide}) ile doğrulanır \cite{demoura2021}. Ayrıca \texttt{results/Verify\_Theorem2\_Div3.lean}, $m \in \{1, 2, 3\}$ ($N \in \{3, 6, 9\}$) için kanonik $G_{0,0,0}(m)$ alt-kafeslerinin $27$-klik özelliğini biçimsel olarak onaylar.
+\section{Lean 4 Biçimsel Doğrulama Kapsamı}
+Hangi önermelerin Lean~4 \cite{demoura2021} içinde makine-kontrollü olduğu ve hangilerinin kağıt üzerindeki ispatlara veya dış çözücülere dayandığı açık biçimde ayrıştırılmalıdır:
+\begin{enumerate}
+    \item \textbf{Alt sınır tanıkları:} Kaydedilen her bağımsız küme için ($3 \le N \le 10$ aralığını ve ara rekorları kapsayan 21 tanık sertifika dosyası), Lean~4 (v4.37.0) tüm koordinatların $\{0, \dots, N-1\}^3$ içinde kaldığını, belirtilen $k$ eleman sayısına sahip olduğunu ve \eqref{eq:adj} altında ikişer ikişer komşu olmadığını çekirdek indirgemesiyle (\texttt{by decide}) doğrular (Kod~1). Hiçbir Mathlib içe aktarımı, \texttt{sorry}, özel \texttt{axiom} veya \texttt{native\_decide} taktiği kullanılmamıştır.
+    \item \textbf{$N = 4$ ve $N = 5$ üst sınırları:} $\alpha(Q_4^3) = 4$ ve $\alpha(Q_5^3) = 7$ kesinlikleri sırasıyla $k = 5$ ve $k = 8$ için Z3 UNSAT çürütmelerine dayanır. Bu UNSAT sonuçları Lean~4 içinde sertifikalandırıl\emph{ma}mıştır. Z3 UNSAT sonuçlarını çözücüden bağımsız biçimde doğrulamak amacıyla her iki durum, $B_3$ kanonik koni kısıtlarını kullanmadan yalnızca öteleme sabitlemesi ($\mathbf{0} \in I$) uygulayan bağımsız, çözücüsüz bir Python bitmask dal-ve-sınır betiğiyle (\texttt{verify\_\allowbreak bounds\_\allowbreak and\_\allowbreak lp.py}) çapraz kontrol edilmiştir; $N = 4$ için tüm $431$ arama düğümünün ($0{,}003\text{ s}$) ve $N = 5$ için tüm $51.449$ arama düğümünün ($0{,}038\text{ s}$) eksiksiz taranması $\alpha(Q_4^3) \le 4$ ve $\alpha(Q_5^3) \le 7$ üst sınırlarını Z3'ten bağımsız olarak teyit etmektedir.
+    \item \textbf{Teorem~\ref{thm:div3} ($3 \mid N$):} Teorem~\ref{thm:div3} her $m \ge 1$ için kağıt üzerinde kanıtlanmıştır. Eşlik eden \texttt{Verify\_\allowbreak Theorem2\_\allowbreak Div3.lean} dosyası çekirdek indirgemesiyle yalnızca $m \in \{1, 2, 3\}$ ($N \in \{3, 6, 9\}$, çalışma süresi $1{,}76\text{ s}$) için kanonik $G_{0,0,0}$ alt-ızgarasının $27$-klik özelliğini denetler; öteleme değişmezliği ve $\alpha(Q_{3m}^3) \le m^3$ güvercin yuvası çıkarımı Bölüm~4'te kağıt üzerinde kurulmuştur.
+\end{enumerate}
 
-\begin{lstlisting}[language=Lean4,caption={Temel Lean 4 çekirdek doğrulama yapısı (sıfır \texttt{sorry}, sıfır dış aksiyom).}]
+\begin{lstlisting}[language=Lean4,caption={Bağımsız Lean 4 tanık sertifikalarının yapısı.}]
 structure Coord3D where x : Nat; y : Nat; z : Nat deriving DecidableEq, BEq, Repr
 def modDiff (n a b : Nat) : Nat := (b + n - a) % n
 def isValidPlacement (n : Nat) (coords : List Coord3D) : Bool :=
@@ -262,29 +345,82 @@ theorem record_N10_k52_count : coords.length = 52 := by decide
 theorem record_N10_k52_valid : isValidPlacement 10 coords = true := by decide
 \end{lstlisting}
 
-\textbf{Lean v4.37.0} ile \texttt{results/Verify\_*.lean} altındaki tüm 22 dosya üzerinde yapılan otomatik derleme ve statik denetim \texttt{TOTAL = 22, FAILED = 0, FORBIDDEN = 0} (sıfır \texttt{sorry}, \texttt{axiom}, \texttt{admit}, \texttt{native\_decide}) sonucunu doğrulamıştır. Tüm kaynak kodlar, SHA-256 doğrulama listesi ve Lean~4 sertifikaları MIT (kod/ispatlar) ve CC BY 4.0 (makaleler/şekiller) lisanslarıyla \url{https://github.com/EthYusuf/toroidal-3d-queens-lean} ve Zenodo (\texttt{DOI: 10.5281/zenodo.25243997}) üzerinde açık olarak arşivlenmiştir.
+$22$ Lean dosyasının tamamı \texttt{lean} v4.37.0 altında çıkış kodu $0$ ile derlenmektedir. Tüm $22$ Lean dosyasındaki her teorem için \texttt{\#print axioms} çıktısı \texttt{'<teorem\_adi>' does not depend on any axioms} (hiçbir aksiyoma dayanmamaktadır) şeklindedir.
+
+\section{Veri ve Kod Erişilebilirliği}
+Tüm arama ve doğrulama betikleri (\texttt{discovery\_\allowbreak 56h.py}, \texttt{tighten\_\allowbreak bounds.py}, \texttt{verify\_\allowbreak bounds\_\allowbreak and\_\allowbreak lp.py}), JSON tanık dosyaları, Lean~4 sertifikaları ve SHA-256 sağlama toplamları açık olarak arşivlenmiştir:
+\begin{itemize}
+    \item \textbf{GitHub deposu:} \url{https://github.com/EthYusuf/toroidal-3d-queens-lean}
+    \item \textbf{Zenodo arşivi:} \url{https://doi.org/10.5281/zenodo.25243997} (konsept DOI) ve \url{https://doi.org/10.5281/zenodo.25244439} \cite{adin2026}.
+\end{itemize}
+
+\noindent\textbf{Deneysel ortam ve kodlama ayrıntıları:}
+\begin{itemize}
+    \item \textbf{Donanım:} Intel Core i7-7700HQ CPU @ 2.80\,GHz (4 fiziksel çekirdek, 8 mantıksal iş parçacığı), 8\,GB RAM (7,89\,GB kullanılabilir), 64-bit Microsoft Windows~10 Home (Derleme 19045).
+    \item \textbf{Çözücü sürümü ve parametreler:} Python 3.14.6, Z3 v5.5.0 (\texttt{z3-solver 5.5.0.0}) ve Lean~4 v4.37.0 (\texttt{x86\_64-\allowbreak w64-\allowbreak windows-\allowbreak gnu}). \texttt{discovery\_\allowbreak 56h.py} içinde Z3, \texttt{parallel.enable = True}, \texttt{parallel.threads.max = 8} ve dinamik adım zaman aşımıyla ($N = 3, 4, 5, 6$ için $60, 120, 300, 420\text{ s}$ ve $N = 7, 8, 9, 10$ için $10, 18, 14, 13\text{ saat}$ taban bütçeleri içinde $N \ge 8$ için adım başına en fazla $6\text{ saat}$) çalışır. \texttt{tighten\_\allowbreak bounds.py} içinde kanonik koni alt-problemleri $8$ süreç üzerinde işçi başına \texttt{parallel.enable = False}, küp başına $300\text{ s}$ zaman aşımı ve açık \texttt{AtMost}$(\dots, 1)$ doğru-kliği kısıtlarıyla çalıştırılır.
+    \item \textbf{Rastgelelik tohumları:} Deterministik Mersenne Twister (\texttt{random.Random}) tohumları: \texttt{discovery\_\allowbreak 56h.py} içinde $42000 + N$; \texttt{tighten\_\allowbreak bounds.py} içinde $r \in \{0, \dots, R-1\}$ turu ve $w \in \{0, \dots, 7\}$ işçisi için $100000 N + 1000 r + w$.
+    \item \textbf{CNF / sözde-Boolean kodlaması:} $N = 3, 4, 5, 6, 7, 8, 9, 10$ için orijin sabitlemesi $|V \setminus \mathcal{N}[\mathbf{0}]| = $ 0, 30, 72, 156, 264, 426, 624, 888 aktif köşe Boolean değişkeni ve $|C_N| = $ 0, 3, 3, 10, 10, 22, 22, 40 kanonik koni yörüngesi bırakır; bu da toplam $|V \setminus \mathcal{N}[\mathbf{0}]| + 2|C_N| = $ 0, 36, 78, 176, 284, 470, 668, 968 Boolean değişkenine, 0, 267, 1104, 3594, 8208, 15549, 28488, 44628 adet $\neg Q_u \lor \neg Q_v$ ikili çakışma tümcesine, Lemma~\ref{lem:cone}'i kodlayan $1 + |V \setminus \mathcal{N}[\mathbf{0}]| + |C_N| + \binom{|C_N|}{2} = $ 1, 37, 79, 212, 320, 680, 878, 1709 adet kanonik koni tümcesine ve bir adet \texttt{AtLeast}$(\dots, k-1)$ sözde-Boolean kardinalite kısıtına karşılık gelir.
+\end{itemize}
 
 \section{Sonuç ve Açık Problemler}
-Bu çalışmada, tüm alt-kuadratik rejim $N \in \{3, \dots, 10\}$ boyunca $\alpha(Q_N^3)$ için bütünleşik cebirsel ve biçimsel olarak doğrulanmış hesaplamalı bir karakterizasyon sunulmuştur. Teorem~\ref{thm:div3} ile $N = 3, 6, 9$ ($\alpha = 1, 8, 27$), Paralel Z3 UNSAT kanıtlarıyla $N = 4, 5$ ($\alpha = 4, 7$) kesin olarak kapatılmış; hibrit hattımız $N = 7, 8, 10$ için çekirdek onaylı $19+$, $26+$ ve $52+$ alt sınırlarını kurmuştur. Kalan $N \in \{7, 8, 10\}$ boyutlarında kesin UNSAT üst sınırlarının dağıtık küp-parçalama SAT ve kesme-düzlemli sözde-Boolean çözücülerle kapatılması önemli bir açık problem olarak kalmaktadır.
+$3 \le N \le 10$ aralığında $\alpha(Q_{3m}^3) \le m^3$ $27$-klik bölüntüsü üst sınırının (Teorem~\ref{thm:div3}) açık Lean~4 doğrulanmış tanıklarla birleştirilmesi $\alpha(Q_3^3) = 1$, $\alpha(Q_6^3) = 8$ ve $\alpha(Q_9^3) = 27$ değerlerini kesin olarak belirler. Bağımsız dal-ve-sınır aramasıyla teyit edilen (ancak Lean~4 içinde sertifikalandırılmamış olan) Z3 UNSAT çürütmeleriyle birlikte $\alpha(Q_4^3) = 4$ ve $\alpha(Q_5^3) = 7$ elde edilirken, kalan üç mertebede temel cebirsel sınırlar ve doğrulanmış tanıklar $19 \le \alpha(Q_7^3) \le 49$, $26 \le \alpha(Q_8^3) \le 48$ ve $52 \le \alpha(Q_{10}^3) \le 90$ aralıklarını kurar. Çeşitli açık problemler öne çıkmaktadır:
+\begin{enumerate}
+    \item \textbf{$N = 7, 8, 10$ mertebelerinin kapatılması:} $\alpha(Q_7^3)$, $\alpha(Q_8^3)$ ve $\alpha(Q_{10}^3)$ kesin değerlerinin belirlenmesi veya bu aralıkların sertifikalı SAT/sözde-Boolean ispat kaydıyla (DRAT/LRAT veya VeriPB) daraltılması açıktır.
+    \item \textbf{Fourier doğrusal programlama / Lovász-tipi üst sınırlar:} Büyüklüğü $k = |I| \ge 1$ olan herhangi bir bağımsız $I \subseteq (\mathbb{Z}/N\mathbb{Z})^3$ kümesi için çift-fark dağılımı $c_x = \frac{1}{k}|\{(u,v) \in I^2 : u - v \equiv x \pmod N\}|$; $c_{\mathbf{0}} = 1$, tüm $x \in \mathcal{N}[\mathbf{0}] \setminus \{\mathbf{0}\}$ için $c_x = 0$, $c_x \ge 0$, tüm $\omega \in (\mathbb{Z}/N\mathbb{Z})^3$ için $\sum_{x} c_x \cos(2\pi \langle \omega, x \rangle / N) = \frac{1}{k}\big|\sum_{u \in I} e^{2\pi i \langle \omega, u \rangle / N}\big|^2 \ge 0$ ve $\sum_x c_x = k$ doğrusal koşullarını sağlar. Bu öteleme-ortalamalı Fourier doğrusal programının HiGHS çözücüsüyle (\texttt{verify\_\allowbreak bounds\_\allowbreak and\_\allowbreak lp.py}) çözülmesi $N = 7$ için $49/2 = 24{,}5$, $N = 8$ için $32$ ve $N = 10$ için $80$ üst sınırlarını verir (ayrıca $N = 4, 5, 6, 9$ için sırasıyla $4, 10, 8, 27$ verir) ve açık aralıkları $19 \le \alpha(Q_7^3) \le 24$, $26 \le \alpha(Q_8^3) \le 32$ ve $52 \le \alpha(Q_{10}^3) \le 80$ düzeyine daraltır; bu doğrusal programın rasyonel dual tanıklarının Lean~4 içinde biçimsel sertifikalandırılması gelecek çalışmalara bırakılmıştır.
+    \item \textbf{$7 \mid N$ ve $49 \nmid N$ iken $N^2$ sınırına ulaşılamazlık:} Williams \cite{williams2024} (Teorem~9), $\gcd(N, 6) = 1$, $5 \mid N$ ve $25 \nmid N$ olduğunda $\alpha(Q_N^3) < N^2$ eşitsizliğini kanıtlamak için bir kuvvet-toplamı denklik argümanı kullanır. Benzer bir kuvvet-toplamı argümanı $\gcd(N, 30) = 1$, $7 \mid N$ ve $49 \nmid N$ koşullarını sağlayan tüm $N$ değerleri için de $\alpha(Q_N^3) < N^2$ sonucunu verir mi?
+\end{enumerate}
 
-\begin{thebibliography}{9}
+\appendix
+\section{$N \in \{7, 8, 10\}$ İçin Açık Tanık Koordinatları}
+Aşağıdaki tüm koordinatlar \cite{adin2026} arşivindeki doğrulanmış JSON ve Lean~4 dosyalarından birebir kopyalanmış $0$-indeksli $(x, y, z) \in \{0, \dots, N-1\}^3$ üçlüleridir.
+
+\subsection*{$N = 7,\ k = 19$ (\texttt{record\_N7\_k19.json} / \texttt{Verify\_N7\_k19.lean})}
+{\small\raggedright\ttfamily\noindent
+(0,0,0), (0,1,2), (0,6,3), (1,2,6), (1,3,1), (1,4,5), (2,2,4), (2,5,3), (2,6,6), (3,3,2), (3,6,1), (4,1,3), (4,2,5), (4,5,4), (5,0,6), (5,4,0), (6,1,4), (6,4,2), (6,5,5).\par}
+
+\subsection*{$N = 8,\ k = 26$ (\texttt{record\_N8\_k26.json} / \texttt{Verify\_N8\_k26.lean})}
+{\small\raggedright\ttfamily\noindent
+(0,0,0), (0,4,3), (0,5,7), (0,7,4), (1,1,3), (1,2,6), (1,5,5), (1,7,2), (2,0,5), (2,1,1), (2,4,0), (2,5,3), (3,1,7), (3,5,6), (3,6,1), (4,1,5), (4,4,1), (4,6,4), (5,1,2), (5,6,0), (6,0,7), (6,2,4), (6,3,0), (7,2,2), (7,3,6), (7,5,1).\par}
+
+\subsection*{$N = 10,\ k = 52$ (\texttt{record\_N10\_k52.json} / \texttt{Verify\_N10\_k52.lean})}
+{\small\raggedright\ttfamily\noindent
+(0,0,6), (0,3,4), (0,4,8), (0,5,3), (0,7,2), (0,8,7), (0,9,1), (1,0,9), (1,2,2), (1,4,1), (1,5,6), (1,7,5), (2,2,5), (2,7,8), (2,9,7), (3,6,6), (3,9,2), (4,3,3), (4,6,1), (4,8,0), (5,0,2), (5,1,7), (5,3,6), (5,5,9), (5,8,3), (6,0,5), (6,1,0), (6,2,4), (6,5,2), (6,6,7), (6,7,1), (6,8,6), (7,0,8), (7,2,7), (7,4,0), (7,5,5), (7,7,4), (7,8,9), (7,9,3), (8,0,0), (8,1,5), (8,4,3), (8,5,8), (8,6,2), (8,9,6), (9,0,3), (9,1,8), (9,3,1), (9,5,0), (9,6,5), (9,7,9), (9,8,4).\par}
+
+\begin{thebibliography}{99}
+
 \bibitem{adin2026}
-M.~Y.~Adın, \emph{Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification}, Zenodo Yazılım ve Biçimsel İspat Arşivi, 2026. \url{https://doi.org/10.5281/zenodo.25243997}
+M.~Y.~Adın, \emph{Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25243997}.
 
 \bibitem{barr2006}
-J.~Barr ve S.~Rao, The $n$-queens problem in higher dimensions, \emph{Elemente der Mathematik} \textbf{61}(4) (2006), 133--137.
+J.~Barr ve S.~Rao, The $n$-queens problem in higher dimensions, \emph{Elem.\ Math.}\ \textbf{61}(4) (2006), 133--137.
 
 \bibitem{bell2009}
-J.~Bell ve B.~Stevens, A survey of known results and research areas for $n$-queens, \emph{Discrete Mathematics} \textbf{309}(1) (2009), 1--31.
+J.~Bell ve B.~Stevens, A survey of known results and research areas for $n$-queens, \emph{Discrete Math.}\ \textbf{309}(1) (2009), 1--31.
+
+\bibitem{burger2001}
+A.~P.~Burger, E.~J.~Cockayne ve C.~M.~Mynhardt, Queens graphs for chessboards on the torus, \emph{Australas.\ J.\ Combin.}\ \textbf{24} (2001), 231--246.
 
 \bibitem{demoura2008}
-L.~de~Moura ve N.~Bjørner, Z3: An efficient SMT solver, \emph{TACAS 2008}, LNCS \textbf{4963}, Springer, 2008, s.~337--340.
+L.~de~Moura ve N.~Bjørner, Z3: An efficient SMT solver, \emph{Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008)}, Lecture Notes in Comput.\ Sci., Vol.~4963, Springer, Berlin, 2008, s.~337--340.
 
 \bibitem{demoura2021}
-L.~de~Moura ve S.~Ullrich, The Lean 4 theorem prover and programming language, \emph{CADE 28}, LNCS \textbf{12699}, Springer, 2021, s.~625--635.
+L.~de~Moura ve S.~Ullrich, The Lean 4 theorem prover and programming language, \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput.\ Sci., Vol.~12699, Springer, Cham, 2021, s.~625--635.
 
 \bibitem{klarner1967}
-D.~A.~Klarner, The problem of reflecting queens, \emph{The American Mathematical Monthly} \textbf{74}(8) (1967), 953--955.
+D.~A.~Klarner, The problem of reflecting queens, \emph{Amer.\ Math.\ Monthly} \textbf{74}(8) (1967), 953--955.
+
+\bibitem{monsky1989}
+P.~Monsky, Solution to Problem E 3162, \emph{Amer.\ Math.\ Monthly} \textbf{96}(3) (1989), 258--259.
+
+\bibitem{oeisA085801}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, Sequence A085801: Maximum number of nonattacking queens on an $n \times n$ toroidal board, \url{https://oeis.org/A085801}.
+
+\bibitem{polya1918}
+G.~Pólya, Über die ``doppelt-periodischen'' Lösungen des $n$-Damen-Problems, W.~Ahrens (ed.), \emph{Mathematische Unterhaltungen und Spiele}, Cilt~II, 2.\ baskı, B.~G.~Teubner, Leipzig, 1918, s.~364--374.
+
+\bibitem{williams2024}
+K.~K.~Williams, Torus queen independence, ön-baskı, 2024, \texttt{arXiv:2404.18237}.
+
 \end{thebibliography}
 
 \end{document}

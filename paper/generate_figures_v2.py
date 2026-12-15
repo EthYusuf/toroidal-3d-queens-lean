@@ -170,7 +170,7 @@ def make_fig2() -> Path:
     ax1.set_ylim(0, 320)
     ax1.set_ylabel("Vertex Count (Total $N^3 = 343$)", fontsize=9.5, color=SLATE)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
-    ax1.set_title("(a) Symmetry Reduction on $Q_7^3$ ($48N^3 = 16{,}464\\times$)", fontsize=10.2, fontweight="bold", color=NAVY, pad=10)
+    ax1.set_title("(a) Vertex Counts on $Q_7^3$ (Group Order $48N^3 = 16{,}464$)", fontsize=9.9, fontweight="bold", color=NAVY, pad=10)
     ax1.tick_params(axis="x", labelsize=8.5)
 
     ax2 = fig.add_subplot(1, 2, 2, projection="3d")
@@ -305,64 +305,69 @@ def make_fig5() -> Path:
 
     ns = np.array([3, 4, 5, 6, 7, 8, 9, 10])
     ks = np.array([1, 4, 7, 8, 19, 26, 27, 52])
-    exact_mask = np.array([True, True, True, True, False, False, True, False])
+    slice_ub = np.array([3, 8, 25, 24, 49, 48, 63, 90])
+    thm2_mask = np.array([True, False, False, True, False, False, True, False])
+    z3_mask = np.array([False, True, True, False, False, False, False, False])
+    lb_mask = ~(thm2_mask | z3_mask)
     ns_ext = np.array([3, 4, 5, 6, 7, 8, 9, 10, 11])
 
-    # Panel A: Bounds vs N^2 and Theorem 2 (N^3 / 27 for 3 | N)
-    ax1.plot(ns_ext, ns_ext**2, "--", color="#64748B", lw=1.6, label="Pigeonhole ceiling $N^2$")
+    # Panel A: Bounds vs N^2, Slice bound N*alpha(Q_N^2), and Theorem 2 (N^3 / 27 for 3 | N)
+    ax1.plot(ns_ext, ns_ext**2, "--", color="#64748B", lw=1.5, label="Pigeonhole bound $N^2$")
+    ax1.plot(ns, slice_ub, "-.", color="#2563EB", lw=1.4, alpha=0.8, label="Slice bound $N\\alpha(Q_N^2)$ (Prop. 2)")
     div3_n = np.array([3, 6, 9])
     ax1.plot(div3_n, (div3_n // 3)**3, ":", color=AMBER, lw=1.8, label="Theorem 2 bound $(N/3)^3$ ($3 \\mid N$)")
-    ax1.plot(ns, ks, "-", color=NAVY, lw=1.9, alpha=0.8)
-    ax1.scatter(ns[exact_mask], ks[exact_mask], s=85, c=TEAL, edgecolors="white", lw=1.2, zorder=6,
-                label="Exact $\\alpha(Q_N^3)$ (Z3 / Thm. 2 + Lean 4)")
-    ax1.scatter(ns[~exact_mask], ks[~exact_mask], s=85, c=CRIMSON, marker="D", edgecolors="white", lw=1.2, zorder=6,
-                label="Verified Lower Bound (Lean 4)")
-    ax1.scatter([11], [121], s=115, c=AMBER, marker="*", edgecolors="#0F172A", lw=0.8, zorder=7,
-                label="Theorem 1: $N=11 \\Rightarrow \\alpha = 121$")
+    ax1.plot(ns, ks, "-", color=NAVY, lw=1.8, alpha=0.8)
+    ax1.scatter(ns[thm2_mask], ks[thm2_mask], s=85, c=TEAL, edgecolors="white", lw=1.2, zorder=6,
+                label="Exact $\\alpha(Q_N^3)$ (Thm. 2 + Lean 4)")
+    ax1.scatter(ns[z3_mask], ks[z3_mask], s=85, c="#0284C7", marker="s", edgecolors="white", lw=1.2, zorder=6,
+                label="Z3/B&B UNSAT + Lean 4 witness")
+    ax1.scatter(ns[lb_mask], ks[lb_mask], s=85, c=CRIMSON, marker="D", edgecolors="white", lw=1.2, zorder=6,
+                label="Lower-bound witness (Lean 4)")
+    ax1.scatter([11], [121], s=110, c=AMBER, marker="*", edgecolors="#0F172A", lw=0.8, zorder=7,
+                label="Known construction ($N=11,\\ \\alpha=121$)")
 
-    for n_val, k_val, ex in zip(ns, ks, exact_mask):
-        lbl = f"{k_val}" if ex else f"{k_val}+"
+    for n_val, k_val, t2, z3u in zip(ns, ks, thm2_mask, z3_mask):
+        lbl = f"{k_val}" if t2 else (f"{k_val}*" if z3u else f"{k_val}+")
         y_off = 8 if n_val != 9 else -14
         ax1.annotate(lbl, (n_val, k_val), textcoords="offset points", xytext=(0, y_off),
-                     ha="center", fontsize=8.3, fontweight="bold", color="#0F172A")
+                     ha="center", fontsize=8.2, fontweight="bold", color="#0F172A")
 
-    ax1.set_xlabel("Torus Dimension $N$", fontsize=9.8, color=SLATE)
+    ax1.set_xlabel("Torus Order $N$", fontsize=9.8, color=SLATE)
     ax1.set_ylabel("Independent Queens $\\alpha(Q_N^3)$", fontsize=9.8, color=SLATE)
     ax1.set_xticks(ns_ext)
-    ax1.set_ylim(0, 136)
+    ax1.set_ylim(0, 138)
     ax1.grid(True, linestyle="--", alpha=0.35)
-    ax1.legend(loc="upper left", fontsize=7.4, frameon=True, facecolor="white")
-    ax1.set_title("(a) Sub-Quadratic Closure ($N = 3\\dots 10$) vs. Bounds", fontsize=10.0, fontweight="bold", color=NAVY, pad=8)
+    ax1.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white")
+    ax1.set_title("(a) Computed Values and Bounds ($3 \\leq N \\leq 10$)", fontsize=10.0, fontweight="bold", color=NAVY, pad=8)
 
-    # Panel B: Occupancy Density k / N^2 (%) + Lean 4 Kernel Verification Time
+    # Panel B: Occupancy Ratio k / N^2 (%) + Lean 4 Kernel Verification Time
     density = 100.0 * ks / (ns**2)
-    # Measured Lean v4.37.0 runtimes (s): N=3..9 warm, N=10 cold/large (24.76s) -> plot on log or clean twin axis
     lean_times = np.array([1.46, 1.28, 1.31, 1.34, 1.48, 1.51, 1.72, 24.76])
 
-    bar_colors = [TEAL if ex else "#2563EB" for ex in exact_mask]
+    bar_colors = [TEAL if (t2 or z3u) else "#2563EB" for t2, z3u in zip(thm2_mask, z3_mask)]
     bars = ax2.bar(ns - 0.16, density, width=0.42, color=bar_colors, alpha=0.88,
-                   label="Occupancy Density $k / N^2$ (%)")
+                   label="Occupancy ratio $k / N^2$ (%)")
     for b, d_val in zip(bars, density):
         ax2.text(b.get_x() + b.get_width() / 2.0, d_val + 1.4, f"{d_val:.1f}%",
                  ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#1E293B")
 
-    ax2.set_xlabel("Torus Dimension $N$", fontsize=9.8, color=SLATE)
-    ax2.set_ylabel("Occupancy Density $k / N^2$ (%)", fontsize=9.4, color=NAVY)
+    ax2.set_xlabel("Torus Order $N$", fontsize=9.8, color=SLATE)
+    ax2.set_ylabel("Occupancy Ratio $k / N^2$ (%)", fontsize=9.4, color=NAVY)
     ax2.set_xticks(ns)
     ax2.set_ylim(0, 68)
     ax2.grid(axis="y", linestyle="--", alpha=0.35)
 
     ax2b = ax2.twinx()
     ax2b.plot(ns + 0.16, lean_times, "o-", color=CRIMSON, lw=1.8, markersize=5.5,
-              label="Lean 4.37.0 Proof Time (s, log)")
+              label="Lean 4.37.0 witness check (s, log)")
     ax2b.set_yscale("log")
-    ax2b.set_ylabel("Lean 4 Kernel Proof Time (s, log scale)", fontsize=9.2, color=CRIMSON)
+    ax2b.set_ylabel("Lean 4 Witness Check Time (s, log scale)", fontsize=9.2, color=CRIMSON)
     ax2b.set_ylim(0.5, 60.0)
 
     h1, l1 = ax2.get_legend_handles_labels()
     h2, l2 = ax2b.get_legend_handles_labels()
-    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.6, frameon=True, facecolor="white")
-    ax2.set_title("(b) Occupancy Density & Lean 4 Kernel Verification Time", fontsize=10.0, fontweight="bold", color=NAVY, pad=8)
+    ax2.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=7.5, frameon=True, facecolor="white")
+    ax2.set_title("(b) Occupancy Ratio & Lean 4 Witness Runtime", fontsize=10.0, fontweight="bold", color=NAVY, pad=8)
 
     plt.tight_layout(pad=1.5)
     out = FIG_EN / "fig5_scaling_and_bounds.png"
@@ -379,10 +384,10 @@ def make_fig6() -> Path:
 
     boxes = [
         ("1. Graph Model", "Q_N^3 = (Z/NZ)^3\n13 Queen Directions\nBitmask Adjacency", "#EFF6FF", NAVY),
-        ("2. Parallel ILS", "1D/2D Modular Seeds\n8-Core Bitmask ILS\nPlateau + 1-2 Swaps", "#F0FDFA", TEAL),
-        ("3. Symmetry & Z3", "48N^3 Aut(Q_N^3)\nB_3 Cone C&C Cubes\nParallel Z3 5.5.0", "#FEF2F2", CRIMSON),
-        ("4. Exact Theory", "Thm 1: gcd(N,210)=1\nThm 2: 3|N => <= (N/3)^3\n0-Conflict Python Check", "#FFFBEB", AMBER),
-        ("5. Lean 4 & Archive", "22 Self-Contained .lean\nby decide (exit_code=0)\nZenodo Concept DOI", "#ECFDF5", "#047857"),
+        ("2. Local Search", "1D/2D Modular Seeds\n8-Core Bitmask ILS\nPlateau + 1-2 Swaps", "#F0FDFA", TEAL),
+        ("3. Symmetry & SAT", "|T x B_3| = 48N^3\nCanonical Cone C_N\nZ3 5.5.0 & B&B Check", "#FEF2F2", CRIMSON),
+        ("4. Upper Bounds", "Prop 2: N*alpha(Q_N^2)\nThm 2: 3|N => (N/3)^3\nPython Conflict Check", "#FFFBEB", AMBER),
+        ("5. Lean 4 & Archive", "22 Standalone .lean\nby decide (exit_code=0)\nZenodo Concept DOI", "#ECFDF5", "#047857"),
     ]
     x_positions = [0.2, 2.6, 5.0, 7.4, 9.8]
     w, h, y0 = 2.15, 1.85, 0.45
@@ -407,7 +412,7 @@ def make_fig6() -> Path:
 
     ax.text(
         6.1, 2.55,
-        "Unified Computational Discovery, Exact Algebraic Bounding, and Lean 4 Verification Architecture",
+        "Computational Search, Algebraic Upper Bounds, and Lean 4 Witness Verification Pipeline",
         ha="center", va="center", fontsize=9.8, fontweight="bold", color=NAVY
     )
     out = FIG_EN / "fig6_pipeline_architecture.png"

@@ -1,6 +1,7 @@
 # Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25243998.svg)](https://doi.org/10.5281/zenodo.25243998)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25244439.svg)](https://doi.org/10.5281/zenodo.25244439)
+[![Concept DOI](https://img.shields.io/badge/All%20Versions%20DOI-10.5281%2Fzenodo.25243997-blue.svg)](https://doi.org/10.5281/zenodo.25243997)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper%20License-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE-CC-BY-4.0.txt)
 [![Lean 4](https://img.shields.io/badge/Verified%20with-Lean%204.37.0-brightgreen.svg)](results/)

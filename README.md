@@ -11,10 +11,9 @@
 
 To the best of our knowledge, this repository provides the **first self-contained, kernel-verified Lean 4 formal certificates and unified $B_3$-symmetry-broken Z3 discovery pipeline** for the **3D Toroidal Queen Graph** $Q_N^3 = ((\mathbb{Z}/N\mathbb{Z})^3, E)$ across the entire sub-quadratic regime $N \in \{3, \dots, 10\}$ where $\gcd(N, 210) > 1$.
 
-### Scientific Manuscript & Provenance (© 2026 Muhammed Yusuf Adın — CC BY 4.0)
-- **Publication-Ready English LaTeX PDF (`article` class, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_EN.pdf`](paper/Toroidal_3D_Queens_EN.pdf)
-- **LaTeX Source:** [`paper/paper_en.tex`](paper/paper_en.tex)
-- **Turkish Manuscript (PDF):** [`paper/Toroidal_3D_Queens_TR.pdf`](paper/Toroidal_3D_Queens_TR.pdf)
+### Scientific Manuscripts & Provenance (© 2026 Muhammed Yusuf Adın — CC BY 4.0)
+- **Publication-Ready English LaTeX PDF (`article` class, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_EN.pdf`](paper/Toroidal_3D_Queens_EN.pdf) (Source: [`paper/paper_en.tex`](paper/paper_en.tex))
+- **Publication-Ready Turkish LaTeX PDF (`article` class, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_TR.pdf`](paper/Toroidal_3D_Queens_TR.pdf) (Source: [`paper/paper_tr.tex`](paper/paper_tr.tex))
 - **Cryptographic Integrity Manifest (SHA-256):** [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
 
 ---

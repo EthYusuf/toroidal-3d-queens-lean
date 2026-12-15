@@ -2,10 +2,10 @@ Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 Copyright (c) 2026 Muhammed Yusuf Adın
 
-All scientific manuscripts, figures, diagrams, and documentation in this `paper/`
-directory — including `Toroidal_3D_Queens_TR.pdf`, `Toroidal_3D_Queens_EN.pdf`,
-and all 300-DPI figures — are licensed under the Creative Commons Attribution
-4.0 International License (CC BY 4.0).
+All scientific manuscripts, LaTeX sources, figures, diagrams, and documentation
+in this `paper/` directory — including `paper_en.tex`, `Toroidal_3D_Queens_EN.pdf`,
+`Toroidal_3D_Queens_TR.pdf`, and all 300-DPI figures — are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 You are free to:
   - Share — copy and redistribute the material in any medium or format.
@@ -18,6 +18,7 @@ Under the following terms:
 
 Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
-Note: All software source code (`discovery_56h.py`, `paper/generate_papers.py`)
-and formal Lean 4 verification certificates (`results/Verify_*.lean`) remain
-licensed under the MIT License (see root `LICENSE`).
+Note: All software source code (`discovery_56h.py`, `tighten_bounds.py`,
+`paper/generate_figures_v2.py`, `paper/generate_papers.py`) and formal Lean 4
+verification certificates (`results/Verify_*.lean`) are licensed under the MIT
+License (see root `LICENSE`).

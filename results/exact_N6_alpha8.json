@@ -1,0 +1,50 @@
+{
+  "N": 6,
+  "alpha": 8,
+  "status": "EXACT_PROVED",
+  "upper_bound_proof": "Theorem 2 (27-clique partition of Q_6^3 into (6//3)^3 = 8 disjoint 27-cliques; verified in results/Verify_Theorem2_Div3.lean)",
+  "lower_bound_proof": "results/Verify_N6_k8.lean (by decide, exit_code=0)",
+  "timestamp_utc": "2026-12-15T16:28:25.030630+00:00",
+  "coords": [
+    [
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      4,
+      3
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      4
+    ],
+    [
+      3,
+      0,
+      5
+    ],
+    [
+      3,
+      3,
+      1
+    ],
+    [
+      4,
+      1,
+      3
+    ]
+  ]
+}

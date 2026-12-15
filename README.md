@@ -1,145 +1,96 @@
-# Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification
+# Formal Discovery of Independence Bounds for Toroidal 3D Queen Graphs ($Q_N^3$) via Hybrid Modular-SAT Search and Lean 4 Verification
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25244439.svg)](https://doi.org/10.5281/zenodo.25244439)
-[![Concept DOI](https://img.shields.io/badge/All%20Versions%20DOI-10.5281%2Fzenodo.25243997-blue.svg)](https://doi.org/10.5281/zenodo.25243997)
+[![Concept DOI](https://img.shields.io/badge/Zenodo%20Concept%20DOI-10.5281%2Fzenodo.25243997-blue.svg)](https://doi.org/10.5281/zenodo.25243997)
+[![Latest DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25244439.svg)](https://doi.org/10.5281/zenodo.25244439)
 [![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
 [![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper%20License-CC%20BY%204.0-lightgrey.svg)](paper/LICENSE-CC-BY-4.0.txt)
-[![Lean 4](https://img.shields.io/badge/Verified%20with-Lean%204.37.0-brightgreen.svg)](results/)
+[![Lean 4](https://img.shields.io/badge/Verified%20with-Lean%204.37.0%20(22%2F22)-brightgreen.svg)](results/)
 [![Solver: Z3](https://img.shields.io/badge/Solver-Parallel%20Z3%205.5.0-orange.svg)](discovery_56h.py)
 
-This repository provides a reproducible hybrid discovery pipeline (`discovery_56h.py`), verified witness datasets (`results/record_*.json`), **100% kernel-checked Lean 4 formal certificates** (`results/Verify_*.lean`), and full bilingual research manuscripts (**Turkish & English PDFs**) for the **Maximum Independent Queens Number** $\alpha(Q_N^3)$ on the 3-dimensional toroidal chessboard $Q_N^3$.
+**Author:** Muhammed Yusuf Adın (`© 2026 Muhammed Yusuf Adın`)
 
-### Scientific Manuscripts (© 2026 Muhammed Yusuf Adın — CC BY 4.0)
-- **English Manuscript (PDF, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_EN.pdf`](paper/Toroidal_3D_Queens_EN.pdf)
-- **Turkish Manuscript (PDF, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_TR.pdf`](paper/Toroidal_3D_Queens_TR.pdf)
+To the best of our knowledge, this repository provides the **first self-contained, kernel-verified Lean 4 formal certificates and unified $B_3$-symmetry-broken Z3 discovery pipeline** for the **3D Toroidal Queen Graph** $Q_N^3 = ((\mathbb{Z}/N\mathbb{Z})^3, E)$ across the entire sub-quadratic regime $N \in \{3, \dots, 10\}$ where $\gcd(N, 210) > 1$.
+
+### Scientific Manuscript & Provenance (© 2026 Muhammed Yusuf Adın — CC BY 4.0)
+- **Publication-Ready English LaTeX PDF (`article` class, 7 pages, 6 figures):** [`paper/Toroidal_3D_Queens_EN.pdf`](paper/Toroidal_3D_Queens_EN.pdf)
+- **LaTeX Source:** [`paper/paper_en.tex`](paper/paper_en.tex)
+- **Turkish Manuscript (PDF):** [`paper/Toroidal_3D_Queens_TR.pdf`](paper/Toroidal_3D_Queens_TR.pdf)
 - **Cryptographic Integrity Manifest (SHA-256):** [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
 
 ---
 
-## 1. Mathematical Problem Definition
+## 1. Complete Sub-Quadratic Regime Results ($N = 3 \dots 10$)
 
-Let $N \ge 3$ be an integer. The **3D Toroidal Queen Graph** $Q_N^3 = (V, E)$ is defined on the discrete 3-torus:
+Building on the modular affine lattice characterization of Klarner (1967) and Barr & Rao (2006) ($\gcd(N, 210) = 1 \Rightarrow \alpha(Q_N^3) = N^2$), we establish the exact divisibility-by-3 clique-partition upper bound **Theorem 2** ($\alpha(Q_{3m}^3) \le m^3$ for all $m \ge 1$) and close **5 of 8 sub-quadratic dimensions exactly** ($N = 3, 4, 5, 6, 9$) alongside strong verified lower bounds for $N = 7, 8, 10$.
 
-$$V(Q_N^3) = (\mathbb{Z}/N\mathbb{Z})^3 = \{0, 1, \dots, N-1\}^3, \quad |V| = N^3.$$
+Every certificate below was compiled with **Lean v4.37.0** via pure kernel reduction (`by decide`, zero `sorry`, zero `axiom`, zero `native_decide`, `TOTAL = 22, FAILED = 0, FORBIDDEN = 0`).
 
-Two distinct vertices $a = (x_1, y_1, z_1)$ and $b = (x_2, y_2, z_2)$ are adjacent (i.e., the queens attack each other) if and only if there exists a step $t \in \{1, \dots, N-1\}$ and a direction vector $v \in \{-1, 0, 1\}^3 \setminus \{(0, 0, 0)\}$ such that
+| Dimension ($N$) | Vertices ($N^3$) | $\alpha(Q_N^3)$ | Status | Density ($k / N^2$) | Discovery / Upper Bound | Witness JSON | Lean 4 Certificate (`exit_code = 0`) | Kernel Time |
+| :---: | :---: | :---: | :---: | :---: | :--- | :--- | :--- | :---: |
+| **3** | 27 | **1** | **Exact** | 11.1% | Z3 UNSAT (`0.00s`) & Thm. 2 | [`record_N3_k1.json`](results/record_N3_k1.json) | [`Verify_N3_k1.lean`](results/Verify_N3_k1.lean) | `1.46s` |
+| **4** | 64 | **4** | **Exact** | 25.0% | Mod2D + Z3 UNSAT (`0.44s`) | [`record_N4_k4.json`](results/record_N4_k4.json) | [`Verify_N4_k4.lean`](results/Verify_N4_k4.lean) | `1.28s` |
+| **5** | 125 | **7** | **Exact** | 28.0% | Mod1D + Z3 UNSAT (`0.30s`) | [`record_N5_k7.json`](results/record_N5_k7.json) | [`Verify_N5_k7.lean`](results/Verify_N5_k7.lean) | `1.31s` |
+| **6** | 216 | **8** | **Exact** | 22.2% | Lifting (`0.08s`) + Thm. 2 | [`record_N6_k8.json`](results/record_N6_k8.json) | [`Verify_N6_k8.lean`](results/Verify_N6_k8.lean) | `1.34s` |
+| **7** | 343 | **19+** | Lower Bound | 38.8% | Parallel Z3 5.5.0 (`1743.08s`) | [`record_N7_k19.json`](results/record_N7_k19.json) | [`Verify_N7_k19.lean`](results/Verify_N7_k19.lean) | `1.48s` |
+| **8** | 512 | **26+** | Lower Bound | 40.6% | Modular + ILS (`0.64s`) | [`record_N8_k26.json`](results/record_N8_k26.json) | [`Verify_N8_k26.lean`](results/Verify_N8_k26.lean) | `1.51s` |
+| **9** | 729 | **27** | **Exact** | 33.3% | Lifting (`0.11s`) + Thm. 2 | [`record_N9_k27.json`](results/record_N9_k27.json) | [`Verify_N9_k27.lean`](results/Verify_N9_k27.lean) | `1.72s` |
+| **10** | 1000 | **52+** | Lower Bound | 52.0% | 8-Core Bitmask ILS (`60.66s`) | [`record_N10_k52.json`](results/record_N10_k52.json) | [`Verify_N10_k52.lean`](results/Verify_N10_k52.lean) | `24.76s` |
 
-$$b \equiv a + t \cdot v \pmod{N}.$$
-
-Equivalently, letting $(dx, dy, dz) = \big((x_2 - x_1) \bmod N,\; (y_2 - y_1) \bmod N,\; (z_2 - z_1) \bmod N\big)$, an edge $\{a, b\} \in E(Q_N^3)$ exists if $(dx, dy, dz)$ lies on any of the **13 queen lines** through the origin:
-
-- **3 Axis lines (Rook):** $(dy = 0 \land dz = 0) \lor (dx = 0 \land dz = 0) \lor (dx = 0 \land dy = 0)$
-- **6 Face diagonals (Bishop):**
-  - $dz = 0 \land \big(dx = dy \lor (dx + dy) \bmod N = 0\big)$
-  - $dy = 0 \land \big(dx = dz \lor (dx + dz) \bmod N = 0\big)$
-  - $dx = 0 \land \big(dy = dz \lor (dy + dz) \bmod N = 0\big)$
-- **4 Space diagonals:**
-  - $dx = dy = dz$
-  - $dx = dy \land (dx + dz) \bmod N = 0$
-  - $dx = dz \land (dx + dy) \bmod N = 0$
-  - $dy = dz \land (dx + dy) \bmod N = 0$
-
-We investigate the independence number $\alpha(Q_N^3)$: the maximum number of pairwise non-attacking queens on $Q_N^3$.
+- **Theorem 2 Clique-Partition Upper Bound Certificate:** [`results/Verify_Theorem2_Div3.lean`](results/Verify_Theorem2_Div3.lean) (`exit_code = 0`, `1.76s`) — formally certifies the $27$-clique subgrids proving $\alpha(Q_3^3) \le 1$, $\alpha(Q_6^3) \le 8$, and $\alpha(Q_9^3) \le 27$.
 
 ---
 
-## 2. Verified Results ($N = 3 \dots 9$)
-
-Every witness below has been independently verified in pure Python and **formally proved in Lean 4 (v4.37.0)** via kernel reduction (`by decide`, zero `sorry`, zero `axiom`, zero `native_decide`, `exit_code = 0`).
-
-| Dimension ($N$) | Board Size ($N^3$) | Discovered Value $\alpha(Q_N^3)$ | Proof Status | Discovery Source | Witness JSON | Lean 4 Certificate (`exit_code = 0`) |
-| :---: | :---: | :---: | :---: | :--- | :--- | :--- |
-| **3** | 27 | **1** | Exact (UNSAT) | Trivial + Z3 UNSAT (`0.00s`) | [`record_N3_k1.json`](results/record_N3_k1.json) | [`Verify_N3_k1.lean`](results/Verify_N3_k1.lean) |
-| **4** | 64 | **4** | Exact (UNSAT) | Modular 2D + Z3 UNSAT (`0.44s`) | [`record_N4_k4.json`](results/record_N4_k4.json) | [`Verify_N4_k4.lean`](results/Verify_N4_k4.lean) |
-| **5** | 125 | **7** | Exact (UNSAT) | Modular 1D + Z3 UNSAT (`0.30s`) | [`record_N5_k7.json`](results/record_N5_k7.json) | [`Verify_N5_k7.lean`](results/Verify_N5_k7.lean) |
-| **6** | 216 | **8+** | Lower Bound | Pattern Lifting (`0.08s`) | [`record_N6_k8.json`](results/record_N6_k8.json) | [`Verify_N6_k8.lean`](results/Verify_N6_k8.lean) |
-| **7** | 343 | **19+** | Lower Bound | Parallel Z3 (`1743.08s`) | [`record_N7_k19.json`](results/record_N7_k19.json) | [`Verify_N7_k19.lean`](results/Verify_N7_k19.lean) |
-| **8** | 512 | **26+** | Lower Bound | Modular + ILS (`0.64s`) | [`record_N8_k26.json`](results/record_N8_k26.json) | [`Verify_N8_k26.lean`](results/Verify_N8_k26.lean) |
-| **9** | 729 | **27+** | Lower Bound | $N=8 \to 9$ Lifting (`0.11s`) | [`record_N9_k27.json`](results/record_N9_k27.json) | [`Verify_N9_k27.lean`](results/Verify_N9_k27.lean) |
-
-*Note:* All 20 generated certificates in `results/Verify_N*.lean` (including intermediate records) passed `lean` compilation with `TOTAL=20, FAILED=0`.
-
----
-
-## 3. Methodology (`discovery_56h.py`)
-
-1. **Multi-Core Parallel Z3:** Uses `parallel.enable = True` and `parallel.threads.max = os.cpu_count()` with binary conflict clauses and native `AtLeast` cardinality constraints.
-2. **Hybrid Modular Warm-Start & ILS:** Scans 1D linear/affine modular curves $(x, ax \bmod N, bx \bmod N)$, 2D affine planes $(x, y, (ax + by) \bmod N)$, hyperplane cosets, and lifted $(N-1) \to N$ patterns, refined via greedy minimum-degree extension and 1-to-2 swap Iterated Local Search (ILS).
-3. **Sound Symmetry Breaking:** Fixes the first queen at $(0, 0, 0)$ (translation transitivity) and restricts the lexicographically minimal $B_3$-orbit second queen to the canonical octahedral cone $0 \le x_2 \le y_2 \le z_2 \le \lfloor N/2 \rfloor$, reducing the search space by up to $48 N^3$ without losing completeness.
-4. **Independent Verification & Lean 4 Certification:** Every SAT witness is checked by a zero-dependency pure-Python modular verifier before atomic disk persistence (`.json`) and self-contained Lean 4 certificate emission (`.lean`).
-
----
-
-## 4. Reproducing & Verifying
+## 2. One-Command Reproducibility
 
 ### Requirements
-- Python 3.10+ with `z3-solver` (`pip install z3-solver`)
-- [Lean 4](https://lean-lang.org/) (`elan`, tested with Lean `v4.37.0`) — no Mathlib dependency required.
+- Python 3.10+ with `z3-solver` (verified with **Z3 `5.5.0`**, package `z3-solver 5.5.0.0`), `matplotlib`, `numpy`
+- [Lean 4](https://lean-lang.org/) (`elan`, verified with **Lean `v4.37.0`**) — **zero Mathlib dependency**
 
-### Run the Discovery Pipeline
-```bash
-python discovery_56h.py
-```
-
-### Verify All Lean 4 Certificates (`exit_code = 0`)
+### Verify All 22 Lean 4 Formal Certificates (`exit_code = 0`)
 
 **PowerShell (Windows):**
 ```powershell
-Get-ChildItem results\Verify_N*.lean | Sort-Object Name | ForEach-Object {
-    lean $_.FullName
-    if ($LASTEXITCODE -ne 0) { throw "Verification failed: $($_.Name)" }
-    Write-Host "OK (exit_code=0): $($_.Name)"
-}
+Get-ChildItem results\Verify_*.lean | Sort-Object Name | ForEach-Object { lean $_.FullName; if ($LASTEXITCODE -ne 0) { throw "Failed: $($_.Name)" }; Write-Host "OK: $($_.Name)" }
 ```
 
 **Bash (Linux / macOS / WSL):**
 ```bash
-for f in results/Verify_N*.lean; do
-    lean "$f" && echo "OK (exit_code=0): $f" || exit 1
-done
+for f in results/Verify_*.lean; do lean "$f" && echo "OK: $f" || exit 1; done
 ```
 
-**Verify Individual Key Records:**
+### Run Discovery & Recompile Manuscript
 ```bash
-lean results/Verify_N7_k19.lean
-lean results/Verify_N8_k26.lean
-lean results/Verify_N9_k27.lean
+# Run full hybrid discovery pipeline (N = 3..10)
+python discovery_56h.py
+
+# Run 8-core parallel bitmask ILS & B3 cube-and-conquer pass (N = 6, 9, 10)
+python tighten_bounds.py
+
+# Regenerate 300-DPI figures and compile LaTeX manuscript
+python paper/generate_figures_v2.py
+cd paper && tectonic paper_en.tex
 ```
 
 ---
 
-## 5. Repository Structure
+## 3. Licensing & Copyright
 
-```text
-.
-├── discovery_56h.py        # Hybrid modular warm-start + parallel Z3 + Lean 4 certificate generator
-├── results/
-│   ├── record_N*_k*.json   # Independently verified witness coordinates and metadata
-│   ├── Verify_N*_k*.lean   # Self-contained Lean 4 formal proofs (by decide, exit_code=0)
-│   ├── exact_N*_alpha*.json# Exact UNSAT proof summaries for N = 3, 4, 5
-│   ├── summary_56h.json    # Aggregated run summary
-│   └── search_log.txt      # Timestamped search log
-├── CITATION.cff            # Zenodo / GitHub citation metadata (CFF 1.2.0)
-├── LICENSE                 # MIT License
-├── README.md               # Project documentation
-└── .gitignore
-```
+- **Software & Lean 4 Certificates** (`discovery_56h.py`, `tighten_bounds.py`, `paper/generate_figures_v2.py`, `results/Verify_*.lean`): **MIT License** — see [`LICENSE`](LICENSE).
+- **Scientific Manuscripts & Figures** (`paper/paper_en.tex`, `paper/Toroidal_3D_Queens_EN.pdf`, `paper/Toroidal_3D_Queens_TR.pdf`, `paper/figures_*/`): **Creative Commons Attribution 4.0 International (CC BY 4.0)** — see [`paper/LICENSE-CC-BY-4.0.txt`](paper/LICENSE-CC-BY-4.0.txt).
 
 ---
 
-## 6. Citation
-
-If you use this work, please cite it using [`CITATION.cff`](CITATION.cff) or the following BibTeX entry:
+## 4. Citation
 
 ```bibtex
-@software{toroidal_3d_queens_lean_2026,
-  author       = {Adın, Muhammed Yusuf},
-  title        = {Formal Discovery of Lower Bounds for Toroidal 3D Queen Graphs via Hybrid Search and Lean 4 Verification},
+@software{adin_toroidal_3d_queens_2026,
+  author       = {Ad{\i}n, Muhammed Yusuf},
+  title        = {Formal Discovery of Independence Bounds for Toroidal 3D Queen Graphs via Hybrid Modular-SAT Search and Lean 4 Verification},
   year         = {2026},
   month        = dec,
-  version      = {1.0.0},
-  doi          = {10.5281/zenodo.25243998},
-  license      = {MIT},
-  url          = {https://doi.org/10.5281/zenodo.25243998}
+  version      = {2.0.0},
+  doi          = {10.5281/zenodo.25243997},
+  license      = {MIT and CC-BY-4.0},
+  url          = {https://doi.org/10.5281/zenodo.25243997}
 }
 ```

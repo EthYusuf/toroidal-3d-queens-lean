@@ -59,8 +59,9 @@ BASE_BUDGETS_SECONDS: Dict[int, int] = {
     5: 300,
     6: 420,
     7: 10 * 3600,
-    8: 22 * 3600,
-    9: 23 * 3600,
+    8: 18 * 3600,
+    9: 14 * 3600,
+    10: 13 * 3600,
 }
 
 # Warm-start local search time caps (seconds) per N
@@ -72,6 +73,7 @@ WARM_START_SECONDS: Dict[int, float] = {
     7: 25.0,
     8: 60.0,
     9: 90.0,
+    10: 120.0,
 }
 
 # 13 canonical 3D queen directions (3 axes + 6 face diagonals + 4 space diagonals)
@@ -742,7 +744,7 @@ def main() -> None:
         "results": {},
     }
 
-    target_ns = [3, 4, 5, 6, 7, 8, 9]
+    target_ns = [3, 4, 5, 6, 7, 8, 9, 10]
     prev_n_coords: Optional[List[Coord]] = None
     rollover_seconds = 0.0
 

@@ -6,7 +6,7 @@
 [![Lean 4](https://img.shields.io/badge/Verified%20with-Lean%204.37.0%20(22%2F22)-brightgreen.svg)](results/)
 [![Solver: Z3](https://img.shields.io/badge/Solver-Z3%205.5.0-orange.svg)](discovery_56h.py)
 
-**Author:** Muhammed Yusuf Adın (`© 2026 Muhammed Yusuf Adın`)
+**Author:** Muhammed Yusuf Adın (`© 2026 Muhammed Yusuf Adın` · ORCID: [`0009-0008-2758-1788`](https://orcid.org/0009-0008-2758-1788))
 
 This repository contains the search algorithms, explicit independent-set witnesses, standalone cross-checks, and **Lean 4 (v4.37.0)** kernel-reduction certificates for the three-dimensional toroidal queen graph $Q_N^3 = ((\mathbb{Z}/N\mathbb{Z})^3, E)$ across $3 \le N \le 10$ (the smallest orders satisfying $\gcd(N, 210) > 1$).
 

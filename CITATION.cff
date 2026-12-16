@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Adın"
     given-names: "Muhammed Yusuf"
+    orcid: "https://orcid.org/0009-0008-2758-1788"
 date-released: "2026-12-15"
 doi: "10.5281/zenodo.25243997"
 license: MIT

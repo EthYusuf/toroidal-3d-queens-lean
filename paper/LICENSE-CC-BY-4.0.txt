@@ -4,8 +4,9 @@ Copyright (c) 2026 Muhammed Yusuf Adın
 
 All scientific manuscripts, LaTeX sources, figures, diagrams, and documentation
 in this `paper/` directory — including `paper_en.tex`, `paper_tr.tex`,
-`Toroidal_3D_Queens_EN.pdf`, `Toroidal_3D_Queens_TR.pdf`, and all 300-DPI
-figures in `figures_en/` and `figures_tr/` — are licensed under the
+`paper_dergipark.tex`, `Toroidal_3D_Queens_EN.pdf`, `Toroidal_3D_Queens_TR.pdf`,
+`Toroidal_3D_Queens_DergiPark.pdf`, `DergiPark_Ust_Veri_Formu.txt`, and all
+300-DPI figures in `figures_en/` and `figures_tr/` — are licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
 You are free to:

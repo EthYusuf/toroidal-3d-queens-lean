@@ -13,6 +13,7 @@ This repository contains the search algorithms, explicit independent-set witness
 ### Scientific Manuscripts & Provenance (`© 2026 Muhammed Yusuf Adın` — CC BY 4.0)
 - **English Journal Manuscript (`article` class, MSC 2020 `05C69, 05C35`):** [`paper/Toroidal_3D_Queens_EN.pdf`](paper/Toroidal_3D_Queens_EN.pdf) (LaTeX source: [`paper/paper_en.tex`](paper/paper_en.tex))
 - **Turkish Journal Manuscript (`article` class, MSC 2020 `05C69, 05C35`):** [`paper/Toroidal_3D_Queens_TR.pdf`](paper/Toroidal_3D_Queens_TR.pdf) (LaTeX source: [`paper/paper_tr.tex`](paper/paper_tr.tex))
+- **DergiPark / TR Dizin Bilingual-Header Full-Text Manuscript:** [`paper/Toroidal_3D_Queens_DergiPark.pdf`](paper/Toroidal_3D_Queens_DergiPark.pdf) (LaTeX source: [`paper/paper_dergipark.tex`](paper/paper_dergipark.tex); submission metadata: [`paper/DergiPark_Ust_Veri_Formu.txt`](paper/DergiPark_Ust_Veri_Formu.txt))
 - **Cryptographic Integrity Manifest (SHA-256):** [`CHECKSUMS.sha256`](CHECKSUMS.sha256)
 
 ---
